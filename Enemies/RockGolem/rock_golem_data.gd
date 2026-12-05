@@ -38,6 +38,9 @@ class_name RockGolemData extends EnemyData
 @export var jump_windup: float = 0.6
 ## Stands still after landing before it can act (longer if the island is still bouncing)
 @export var jump_land_recovery: float = 0.4
+## Jumping onto the player's island it lands this far from them, on its own side: outside
+## its touch knockback (which would throw them out of reach) but inside its fist's reach
+@export var land_beside_distance: float = 26.0
 ## How far the island sinks when it lands
 @export var land_island_dip: float = 4.0
 ## Camera shake on landing, only when the player is within shake range
@@ -51,8 +54,16 @@ class_name RockGolemData extends EnemyData
 @export var fall_death_depth: float = 400.0
 
 @export_subgroup("Punch")
-## Starts a punch when the player is this close horizontally (fist reach)
+## Fist reach (horizontal) from where it stands
 @export var punch_range: float = 34.0
+## Lunges forward up to this far during the wind-up, so it starts a punch at
+## punch_range + punch_lunge_reach: walking away doesn't escape it, a dash does
+@export var punch_lunge_reach: float = 24.0
+## Lunge speed, and the wind-up window it moves in (seconds into the Punch animation;
+## the fist turns on at 0.65)
+@export var punch_lunge_speed: float = 80.0
+@export var punch_lunge_start: float = 0.3
+@export var punch_lunge_end: float = 0.65
 ## ...and no further apart vertically than this
 @export var punch_height_tolerance: float = 28.0
 @export var punch_damage: int = 4

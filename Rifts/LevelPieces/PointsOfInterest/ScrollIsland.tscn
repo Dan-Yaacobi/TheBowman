@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c6dk3yr6eqhx6"]
+
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="1_tr4ba"]
+[ext_resource type="PackedScene" uid="uid://bgi3uvlfliee1" path="res://NPC/Pedestal/ScrollPedestal.tscn" id="2_tr4ba"]
+
+[node name="ScrollIsland" type="Node2D" unique_id=663061800]
+
+[node name="Island" parent="." unique_id=1847265216 instance=ExtResource("1_tr4ba")]
+
+[node name="ScrollPedestal" parent="Island" unique_id=2067462309 instance=ExtResource("2_tr4ba")]
+position = Vector2(0, -17)

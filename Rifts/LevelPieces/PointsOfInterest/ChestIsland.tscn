@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://2tk5w8ppq26w"]
+
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="1_hka3i"]
+[ext_resource type="PackedScene" uid="uid://bi4in2t4m7gip" path="res://Objects/Scenes/Chest.tscn" id="2_edwva"]
+
+[node name="ChestIsland" type="Node2D" unique_id=663061800]
+
+[node name="Island" parent="." unique_id=1847265216 instance=ExtResource("1_hka3i")]
+
+[node name="Chest" parent="Island" unique_id=84532828 instance=ExtResource("2_edwva")]
+position = Vector2(0, -9)

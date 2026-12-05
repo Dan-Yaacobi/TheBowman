@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://c6u6m1ofj7kgl"]
+
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/CombatRiftBase.tscn" id="1_o6uui"]
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="2_4mp8m"]
+[ext_resource type="PackedScene" uid="uid://cchd8nts0ia0l" path="res://Rifts/LevelPieces/Pieces/SinglePiece.tscn" id="3_o6uui"]
+[ext_resource type="PackedScene" uid="uid://sjjba0xc1dtt" path="res://Rifts/Chunks/Utility/Markers/SpawnMarker.tscn" id="4_eui5f"]
+[ext_resource type="PackedScene" uid="uid://bjymyaayri6v6" path="res://Rifts/LevelPieces/PointsOfInterest/PoiSlot.tscn" id="5_13ovb"]
+
+[node name="CombatTestLayout" unique_id=460234249 instance=ExtResource("1_o6uui")]
+
+[node name="PlayerSpawn" parent="." index="0"]
+position = Vector2(1, -41)
+
+[node name="FallingDeath" parent="." index="3"]
+position = Vector2(55, 413)
+
+[node name="AirLeft" parent="SpawnMarkers" index="0" unique_id=1541673261 instance=ExtResource("4_eui5f")]
+position = Vector2(607, -272)
+zone = 1
+always_fill = true
+
+[node name="AirLeft3" parent="SpawnMarkers" index="1" unique_id=313635067 instance=ExtResource("4_eui5f")]
+position = Vector2(545, -102)
+zone = 1
+always_fill = true
+
+[node name="AirLeft2" parent="SpawnMarkers" index="2" unique_id=1896651825 instance=ExtResource("4_eui5f")]
+position = Vector2(296, -276)
+zone = 1
+always_fill = true
+
+[node name="LevelPiece11" parent="." index="6" unique_id=392526761 instance=ExtResource("3_o6uui")]
+position = Vector2(2, 16)
+
+[node name="PoiSlot" parent="." index="7" unique_id=854262143 instance=ExtResource("5_13ovb")]
+position = Vector2(313, -322)
+
+[node name="PoiSlot2" parent="." index="8" unique_id=661684232 instance=ExtResource("5_13ovb")]
+position = Vector2(593, -329)
+
+[node name="PoiSlot3" parent="." index="9" unique_id=1412470962 instance=ExtResource("5_13ovb")]
+position = Vector2(749, -30)
+
+[node name="CircleIsland" parent="." index="10" unique_id=1847265216 instance=ExtResource("2_4mp8m")]
+position = Vector2(232, -61)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 30.0
+circle_center = Vector2(0, 0)
+circle_radius = 29.0
+circle_clockwise = false
+
+[node name="CircleIsland3" parent="." index="11" unique_id=1908492150 instance=ExtResource("2_4mp8m")]
+position = Vector2(319, -118)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 80.0
+circle_center = Vector2(0, 0)
+circle_radius = 50.0
+
+[node name="CircleIsland5" parent="." index="12" unique_id=197004077 instance=ExtResource("2_4mp8m")]
+position = Vector2(424, -31)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 50.0
+circle_center = Vector2(0, 0)
+circle_radius = 45.0
+circle_clockwise = false
+
+[node name="CircleIsland6" parent="." index="13" unique_id=71960694 instance=ExtResource("2_4mp8m")]
+position = Vector2(585, -28)
+start_island = true
+moving_island = true
+move_path = 1
+circle_center = Vector2(0, 0)
+circle_radius = 30.0
+
+[node name="CircleIsland8" parent="." index="14" unique_id=1109176562 instance=ExtResource("2_4mp8m")]
+position = Vector2(594, -327)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 65.0
+circle_center = Vector2(0, 0)
+circle_radius = 50.0
+
+[node name="CircleIsland9" parent="." index="15" unique_id=1952172838 instance=ExtResource("2_4mp8m")]
+position = Vector2(313, -318)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 65.0
+circle_center = Vector2(0, 0)
+circle_radius = 50.0
+
+[node name="CircleIsland4" parent="." index="16" unique_id=242854648 instance=ExtResource("2_4mp8m")]
+position = Vector2(449, -210)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 60.0
+circle_center = Vector2(0, 0)
+circle_radius = 80.0
+circle_clockwise = false
+
+[node name="CircleIsland2" parent="." index="17" unique_id=1999925665 instance=ExtResource("2_4mp8m")]
+position = Vector2(139, 0)
+start_island = true
+moving_island = true
+move_path = 1
+move_speed = 50.0
+circle_center = Vector2(0, 0)
+circle_radius = 60.0

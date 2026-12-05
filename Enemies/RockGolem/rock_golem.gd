@@ -140,13 +140,22 @@ func throw_boulder(boulder: Boulder) -> void:
 	boulder.launch(start, landing, golem_data.boulder_flight_time, self, island)
 
 
-## Player is on this island, close enough horizontally and at about the same height.
+## Player is on this island, within fist reach plus the lunge, and at about the same height.
 func is_player_in_punch_range() -> bool:
 	if current_island == null or get_player_island() != current_island:
 		return false
 	var offset: Vector2 = PlayerManager.player.global_position - global_position
-	return absf(offset.x) <= golem_data.punch_range \
+	return absf(offset.x) <= golem_data.punch_range + golem_data.punch_lunge_reach \
 		and absf(offset.y) <= golem_data.punch_height_tolerance
+
+
+## Where to stand to hit the player: land_beside_distance from them on this side, on the island.
+func get_punch_spot_x(island: Island) -> float:
+	var player_x: float = PlayerManager.player.global_position.x
+	var side: float = signf(global_position.x - player_x)
+	if side == 0.0:
+		side = -facing_sign()
+	return clamp_to_island(island, player_x + side * golem_data.land_beside_distance)
 
 
 func _physics_process(delta: float) -> void:
@@ -244,12 +253,11 @@ func get_next_island(target: Island) -> Island:
 	return best
 
 
-## Where to land on island: next to the player if they're on it, else the middle.
+## Where to land on island: beside the player (in punch reach) if they're on it, else the middle.
 func get_landing_point(island: Island) -> Vector2:
-	var x: float = island.get_top_center().x
 	if island == get_player_island():
-		x = PlayerManager.player.global_position.x
-	return Vector2(clamp_to_island(island, x), island.get_top_y())
+		return Vector2(get_punch_spot_x(island), island.get_top_y())
+	return Vector2(clamp_to_island(island, island.get_top_center().x), island.get_top_y())
 
 
 func _decay_knockback(delta: float) -> void:

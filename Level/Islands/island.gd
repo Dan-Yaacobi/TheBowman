@@ -84,9 +84,12 @@ var _circle_center_global: Vector2
 var _circle_angle: float = 0.0
 var _landings: int = 0
 var _crumble_tween: Tween
+## The collision shape's one-way margin as set in the scene; grown while the island rises.
+var _base_one_way_margin: float = 1.0
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	_base_one_way_margin = collision_shape.one_way_collision_margin
 	base_height = global_position.y
 	float_speed *= randf_range(0.5, 1.5)
 	float_amplitude *= randf_range(0.5, 1.5)
@@ -116,17 +119,26 @@ func get_rift_type() -> Rift.Type:
 # All island motion happens here, in the physics step, as one position: path/float + dip.
 # Moving the body outside the physics step, or from two places at once, could jump the
 # one-way platform up into the player, who then counts as "inside" it and falls through.
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	var previous_y: float = global_position.y
+	_move(delta)
+	# A one-way shape ignores a body sunk deeper than its margin. Rising faster than ~1px a
+	# frame (fast circles at their up-moving side) lifts the top into a body just above it
+	# before it lands, so it falls through. Godot grows the margin by the rise for moving
+	# kinematic platforms, not for static bodies, so do the same here.
+	collision_shape.one_way_collision_margin = _base_one_way_margin + maxf(previous_y - global_position.y, 0.0)
+
+func _move(delta: float) -> void:
 	if floating:
 		global_position.y = base_height + sin(Time.get_ticks_msec() * 0.001 * float_speed) * float_amplitude + _dip_offset
 	elif moving_island:
 		var previous: Vector2 = _path_position
 		if _is_move_active():
-			_advance_path(_delta)
+			_advance_path(delta)
 		global_position = _path_position + Vector2(0, _dip_offset)
 		# Moving the body by position gives riders nothing to follow; this carries whoever
 		# stands on it (player, ground enemies) along with the path.
-		constant_linear_velocity = (_path_position - previous) / _delta if _delta > 0.0 else Vector2.ZERO
+		constant_linear_velocity = (_path_position - previous) / delta if delta > 0.0 else Vector2.ZERO
 	elif is_dipping():
 		global_position = _rest_position + Vector2(0, _dip_offset)
 

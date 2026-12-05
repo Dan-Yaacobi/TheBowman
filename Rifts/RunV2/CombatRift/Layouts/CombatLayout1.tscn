@@ -4,11 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="2_island"]
 [ext_resource type="PackedScene" uid="uid://sjjba0xc1dtt" path="res://Rifts/Chunks/Utility/Markers/SpawnMarker.tscn" id="3_marker"]
 [ext_resource type="PackedScene" uid="uid://bi4in2t4m7gip" path="res://Objects/Scenes/Chest.tscn" id="4_chest"]
-[ext_resource type="PackedScene" uid="uid://bgi3uvlfliee1" path="res://NPC/Pedestal/ScrollPedestal.tscn" id="5_pedestal"]
-[ext_resource type="PackedScene" uid="uid://dn4wbtuany6er" path="res://Objects/Portal/Portal.tscn" id="6_exit_portal"]
+[ext_resource type="PackedScene" uid="uid://bjymyaayri6v6" path="res://Rifts/LevelPieces/PointsOfInterest/PoiSlot.tscn" id="5_e35it"]
 
-[node name="CombatTestLayout" unique_id=460234249 node_paths=PackedStringArray("exit_portal") instance=ExtResource("1_base")]
-exit_portal = NodePath("Islands/Exit/ExitPortal")
+[node name="CombatTestLayout" unique_id=460234249 instance=ExtResource("1_base")]
 
 [node name="PlayerSpawn" parent="." index="0"]
 position = Vector2(55, -45)
@@ -101,30 +99,11 @@ position = Vector2(768, 205)
 [node name="HomeLeft" parent="Islands" index="22" unique_id=1012732594 instance=ExtResource("2_island")]
 position = Vector2(907, -74)
 
-[node name="HomeRight" parent="Islands" index="23" unique_id=1481381887 instance=ExtResource("2_island")]
-position = Vector2(383, -223)
-
-[node name="ScrollPedestal" parent="Islands/HomeRight" index="5" unique_id=1565658134 instance=ExtResource("5_pedestal")]
-position = Vector2(0, -17)
-
-[node name="Perch" parent="Islands" index="24" unique_id=1361650147 instance=ExtResource("2_island")]
+[node name="Perch" parent="Islands" index="23" unique_id=1361650147 instance=ExtResource("2_island")]
 position = Vector2(652, 26)
 
-[node name="Far" parent="Islands" index="25" unique_id=1158758651 instance=ExtResource("2_island")]
+[node name="Far" parent="Islands" index="24" unique_id=1158758651 instance=ExtResource("2_island")]
 position = Vector2(963, -109)
-
-[node name="Chest" parent="Islands/Far" index="5" unique_id=1530636100 instance=ExtResource("4_chest")]
-position = Vector2(-5.9604645e-08, -9)
-equipment_drop_chance = 100.0
-
-[node name="Exit" parent="Islands" index="26" unique_id=1728348544 instance=ExtResource("2_island")]
-position = Vector2(1038, -67)
-
-[node name="ExitPortal" parent="Islands/Exit" index="5" unique_id=675100811 instance=ExtResource("6_exit_portal")]
-z_index = 0
-position = Vector2(0, -25)
-destination = 3
-is_rift_portal = true
 
 [node name="SpawnMarkers" parent="." index="5"]
 position = Vector2(55, -147)
@@ -220,3 +199,12 @@ position = Vector2(383, -283)
 zone = 1
 wake_radius = 80.0
 always_fill = true
+
+[node name="PoiSlot" parent="." index="6" unique_id=490599836 instance=ExtResource("5_e35it")]
+position = Vector2(1078, -277)
+
+[node name="PoiSlot2" parent="." index="7" unique_id=830090686 instance=ExtResource("5_e35it")]
+position = Vector2(873, 86)
+
+[node name="PoiSlot3" parent="." index="8" unique_id=1739453084 instance=ExtResource("5_e35it")]
+position = Vector2(436, -375)

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjymyaayri6v6"]
+
+[ext_resource type="Script" uid="uid://b0ytckog0y0jn" path="res://Rifts/LevelPieces/PointsOfInterest/poi_slot.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Rifts/LevelPieces/ConnectorMarker.tscn" id="2_mi808"]
+
+[node name="PoiSlot" type="Marker2D" unique_id=854262143]
+script = ExtResource("1_script")
+
+[node name="ConnectorMarker" parent="." unique_id=233278725 instance=ExtResource("2_mi808")]
+position = Vector2(0, -20)
+
+[node name="ConnectorMarker2" parent="." unique_id=842611727 instance=ExtResource("2_mi808")]
+position = Vector2(39, 0)
+
+[node name="ConnectorMarker4" parent="." unique_id=4093839 instance=ExtResource("2_mi808")]
+position = Vector2(0, 26)
+
+[node name="ConnectorMarker5" parent="." unique_id=756284034 instance=ExtResource("2_mi808")]
+position = Vector2(-39, 0)

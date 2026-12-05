@@ -14,6 +14,9 @@ class_name PineTreeData extends RootedEnemyData
 @export var pinecone_knockback: int = 60
 ## Pixels per second along the arc
 @export var pinecone_speed: float = 140.0
+## Short throws (player right under the tree) take at least this long, so the arc stays a
+## lob instead of snapping (the arc height is fixed, so a short flight means a violent arc)
+@export var pinecone_min_flight_time: float = 0.55
 ## 1 = aims exactly where the player will be if they keep moving, 0 = where they are now
 @export_range(0.0, 1.5) var lead_amount: float = 1.0
 

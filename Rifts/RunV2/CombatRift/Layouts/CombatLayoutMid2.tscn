@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://r7yi7b2ik7io"]
+
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/CombatRiftBase.tscn" id="1_rxdu3"]
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="2_mrxuv"]
+[ext_resource type="PackedScene" uid="uid://cchd8nts0ia0l" path="res://Rifts/LevelPieces/Pieces/SinglePiece.tscn" id="3_pm6hn"]
+[ext_resource type="PackedScene" uid="uid://sjjba0xc1dtt" path="res://Rifts/Chunks/Utility/Markers/SpawnMarker.tscn" id="4_l8lh8"]
+[ext_resource type="PackedScene" uid="uid://bjymyaayri6v6" path="res://Rifts/LevelPieces/PointsOfInterest/PoiSlot.tscn" id="5_5wgw0"]
+
+[node name="CombatTestLayout" unique_id=966750017 instance=ExtResource("1_rxdu3")]
+
+[node name="PlayerSpawn" parent="." index="0"]
+position = Vector2(-30, 103)
+
+[node name="Step" parent="Islands" index="0" unique_id=166958640 instance=ExtResource("2_mrxuv")]
+position = Vector2(73, 143)
+moving_island = true
+move_offset = Vector2(250, 0)
+move_trigger = 1
+
+[node name="Step2" parent="Islands" index="1" unique_id=1847265216 instance=ExtResource("2_mrxuv")]
+position = Vector2(-152, 142)
+moving_island = true
+move_offset = Vector2(-250, 0)
+move_trigger = 1
+
+[node name="Step3" parent="Islands" index="2" unique_id=1143172915 instance=ExtResource("2_mrxuv")]
+position = Vector2(-32, 57)
+moving_island = true
+move_offset = Vector2(0, -100)
+move_trigger = 1
+
+[node name="LevelPiece11" parent="Islands" index="3" unique_id=392526761 instance=ExtResource("3_pm6hn")]
+position = Vector2(-33, 138)
+
+[node name="LevelPiece12" parent="Islands" index="4" unique_id=906013765 instance=ExtResource("3_pm6hn")]
+position = Vector2(-33, -138)
+
+[node name="LevelPiece16" parent="Islands" index="5" unique_id=1683643636 instance=ExtResource("3_pm6hn")]
+position = Vector2(14, -106)
+
+[node name="LevelPiece17" parent="Islands" index="6" unique_id=411550702 instance=ExtResource("3_pm6hn")]
+position = Vector2(-80, -106)
+
+[node name="LevelPiece18" parent="Islands" index="7" unique_id=760427117 instance=ExtResource("3_pm6hn")]
+position = Vector2(-512, 176)
+
+[node name="LevelPiece19" parent="Islands" index="8" unique_id=883003579 instance=ExtResource("3_pm6hn")]
+position = Vector2(-418, 176)
+
+[node name="LevelPiece13" parent="Islands" index="9" unique_id=1116580101 instance=ExtResource("3_pm6hn")]
+position = Vector2(488, 150)
+
+[node name="LevelPiece14" parent="Islands" index="10" unique_id=537985450 instance=ExtResource("3_pm6hn")]
+position = Vector2(400, 150)
+
+[node name="LevelPiece20" parent="Islands" index="11" unique_id=1214744394 instance=ExtResource("3_pm6hn")]
+position = Vector2(444, 194)
+
+[node name="LevelPiece15" parent="Islands" index="12" unique_id=1574311817 instance=ExtResource("3_pm6hn")]
+position = Vector2(-465, 144)
+
+[node name="AirRight" parent="SpawnMarkers" index="0" unique_id=194896965 instance=ExtResource("4_l8lh8")]
+position = Vector2(522, 108)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="Rooted" parent="SpawnMarkers" index="1" unique_id=313635067 instance=ExtResource("4_l8lh8")]
+position = Vector2(73, 135)
+zone = 2
+wake_radius = 50.0
+always_fill = true
+
+[node name="Rooted2" parent="SpawnMarkers" index="2" unique_id=2071908964 instance=ExtResource("4_l8lh8")]
+position = Vector2(-152, 134)
+zone = 2
+wake_radius = 50.0
+always_fill = true
+
+[node name="AirRight3" parent="SpawnMarkers" index="3" unique_id=778104248 instance=ExtResource("4_l8lh8")]
+position = Vector2(31, -180)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="AirRight6" parent="SpawnMarkers" index="4" unique_id=1518211240 instance=ExtResource("4_l8lh8")]
+position = Vector2(-84, -184)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="AirRight4" parent="SpawnMarkers" index="5" unique_id=843166821 instance=ExtResource("4_l8lh8")]
+position = Vector2(-437, 52)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="AirRight5" parent="SpawnMarkers" index="6" unique_id=1860335831 instance=ExtResource("4_l8lh8")]
+position = Vector2(-468, 49)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="AirRight2" parent="SpawnMarkers" index="7" unique_id=838092124 instance=ExtResource("4_l8lh8")]
+position = Vector2(488, 111)
+zone = 1
+wake_radius = 80.0
+always_fill = true
+
+[node name="PoiSlot" parent="." index="6" unique_id=854262143 instance=ExtResource("5_5wgw0")]
+position = Vector2(-504, 100)
+
+[node name="PoiSlot2" parent="." index="7" unique_id=1975575623 instance=ExtResource("5_5wgw0")]
+position = Vector2(565, 124)
+
+[node name="PoiSlot3" parent="." index="8" unique_id=89010144 instance=ExtResource("5_5wgw0")]
+position = Vector2(-33, -208)

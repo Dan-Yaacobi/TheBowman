@@ -1,51 +1,62 @@
 class_name FireAura extends Sprite2D
 
-# Fireball shown around the player while dashing. Built and added in code by
-# FireDashAbility, so the player scene doesn't need it.
-# The tail follows the player's actual velocity, so it also trails nicely
-# while fading out after the dash ends.
+# Fireball shown over the player while dashing (the player "becomes" it). Built and added
+# in code by FireDashAbility, so the player scene doesn't need it.
+# The art points right; it turns to the player's actual velocity in 8 directions (pixel art
+# turned to odd angles goes jaggy) and mirrors instead of flipping upside down, so it also
+# trails nicely while fading out after the dash ends.
 const BURN_DEBUFF = preload("uid://caiebherwxilx")
+## Where the fireball's head sits in a frame, from the frame's centre, when facing right
+const HEAD_OFFSET: Vector2 = Vector2(-27.5, -2.0)
+const DIRECTIONS: int = 8
+
 @onready var hurt_box: HurtBox = $HurtBox
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var fade_in: float = 0.05
 ## The ring's ability; its power() (color bonus) scales the burn. Read on every ignite and hit.
 var ability: PlayerAbility
 var fade_out: float = 0.15
+## Time for the fireball to grow from start_scale to full size when a dash starts.
+@export var grow_time: float = 0.12
+## Size the fireball starts at, as a fraction of full size. The hurt box is a child, so it grows with it.
+@export var start_scale: float = 0.3
 
-var mat: ShaderMaterial
 var tween: Tween
+var full_scale: Vector2 = Vector2.ONE
 
-func setup(_shader: Shader, _scale: float, _offset: Vector2) -> void:
-	# The texture only gives the shader a canvas to draw on; size comes from scale.
-	# A real 64x64 image, so the texture's actual size matches its reported size.
-	var img: Image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
-	texture = ImageTexture.create_from_image(img)
-	mat = ShaderMaterial.new()
-	mat.shader = _shader
-	mat.set_shader_parameter("strength", 0.0)
-	material = mat
-	scale = Vector2.ONE * _scale
+func setup(_scale: float, _offset: Vector2) -> void:
+	full_scale = Vector2.ONE * _scale
+	scale = full_scale
 	position = _offset
-	# Draw behind the player so the flames surround him rather than cover him.
-	show_behind_parent = false
 
-	
 func _ready() -> void:
+	modulate.a = 0.0
+	hide()
 	set_process(false)
 	hurt_box.base_damage = _burn_damage()
 	hurt_box.add_after_effect(apply_burn)
-	
+
 func ignite() -> void:
 	hurt_box.base_damage = _burn_damage()
 	hurt_box.monitoring = true
+	show()
+	animation_player.play(&"Loop")
 	set_process(true)
 	_update_direction()
 	_fade_to(1.0, fade_in)
+	scale = full_scale * start_scale
+	tween.parallel().tween_property(self, "scale", full_scale, grow_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func extinguish() -> void:
 	hurt_box.monitoring = false
 	_fade_to(0.0, fade_out)
-	tween.tween_callback(set_process.bind(false))
+	tween.tween_callback(_on_extinguished)
+
+func _on_extinguished() -> void:
+	set_process(false)
+	animation_player.stop()
+	hide()
 
 func _process(_delta: float) -> void:
 	_update_direction()
@@ -53,15 +64,22 @@ func _process(_delta: float) -> void:
 func _update_direction() -> void:
 	var velocity: Vector2 = PlayerManager.player.velocity
 	# Keep the last direction when nearly stopped, so the tail doesn't snap.
-	if velocity.length() > 10.0:
-		mat.set_shader_parameter("direction", velocity.normalized())
+	if velocity.length() <= 10.0:
+		return
+	var step: float = TAU / DIRECTIONS
+	var angle: float = roundf(velocity.angle() / step) * step
+	var left: bool = cos(angle) < -0.01
+	flip_h = left
+	# Mirrored art points left (PI), so it turns by what's left over
+	rotation = wrapf(angle - PI, -PI, PI) if left else angle
+	offset = Vector2(-HEAD_OFFSET.x if left else HEAD_OFFSET.x, HEAD_OFFSET.y)
 
 func _fade_to(target: float, duration: float) -> void:
 	if tween:
 		tween.kill()
 	tween = create_tween()
-	tween.tween_property(mat, "shader_parameter/strength", target, duration)
-	
+	tween.tween_property(self, "modulate:a", target, duration)
+
 func apply_burn(enemy: Enemy, _parent, _result) -> void:
 	var burn_debuff: BurnDebuff = BURN_DEBUFF.instantiate()
 	burn_debuff.set_damage(_burn_damage())

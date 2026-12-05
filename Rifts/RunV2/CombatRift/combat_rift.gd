@@ -4,11 +4,19 @@ class_name CombatRift extends RunNodeWorld
 ## scroll pedestal and an exit portal (Portal.tscn with Is Rift Portal on, usually a child of
 ## the exit island so it rides it), then assign it to Exit Portal. Before the player arrives an encounter set is rolled and placed on the
 ## markers, where its enemies wait; the exit stays locked until they're all dead.
+## Instead of placing the exit, chest and pedestal by hand, drop PoiSlots (anywhere in the
+## scene): the exit POI goes on a random slot, then the extra POIs fill the rest.
 
 signal rift_cleared
 
 ## The layout's own exit (Portal.tscn, Is Rift Portal on). Locked until the fight is cleared.
+## Leave empty when the layout uses PoiSlots: it's set to the exit POI's portal.
 @export var exit_portal: Portal
+## Placed first on a random PoiSlot, so even a single slot gets the exit. Must hold a Portal.
+@export var exit_poi: PackedScene
+## Fill the slots the exit didn't take, in this order: with more POIs than slots, the last
+## ones are left out. Slots left over stay empty.
+@export var extra_pois: Array[PackedScene] = []
 @export_range(0,100,1,"suffix:%") var kills_required: float
 
 ## Where the "enemies left" counter sits, relative to the exit portal's position.
@@ -40,6 +48,7 @@ func extra_node_set_functions() -> void:
 	if _test_mode:
 		($FallingDeath as FallingDeath).costs_heart = false
 		add_child(LayoutTestSpawnPanel.new())
+	_place_pois()
 	if exit_portal == null:
 		push_error("%s: assign Exit Portal in the inspector" % name)
 	else:
@@ -56,6 +65,47 @@ func extra_node_set_functions() -> void:
 
 func extra_node_exit_functions() -> void:
 	loot_manager.unset_up()
+
+
+## Shuffles the slots, puts the exit POI on the first one and the extra POIs on the rest.
+func _place_pois() -> void:
+	var slots: Array[PoiSlot] = _find_poi_slots(self)
+	if slots.is_empty():
+		return
+	if exit_poi == null:
+		push_error("%s: has PoiSlots but no Exit Poi" % name)
+		return
+	if exit_portal != null:
+		push_warning("%s: Exit Portal is set and the layout has PoiSlots; using the exit POI's portal" % name)
+	slots.shuffle()
+	var exit_instance: Node = exit_poi.instantiate()
+	slots[0].add_child(exit_instance)
+	exit_portal = _find_portal(exit_instance)
+	if exit_portal == null:
+		push_error("%s: Exit Poi has no Portal" % name)
+	var count: int = mini(extra_pois.size(), slots.size() - 1)
+	for i: int in count:
+		if extra_pois[i] != null:
+			slots[i + 1].add_child(extra_pois[i].instantiate())
+
+
+func _find_poi_slots(root: Node) -> Array[PoiSlot]:
+	var found: Array[PoiSlot] = []
+	for child: Node in root.get_children():
+		if child is PoiSlot:
+			found.append(child)
+		found.append_array(_find_poi_slots(child))
+	return found
+
+
+func _find_portal(root: Node) -> Portal:
+	if root is Portal:
+		return root
+	for child: Node in root.get_children():
+		var portal: Portal = _find_portal(child)
+		if portal != null:
+			return portal
+	return null
 
 
 func _place_encounter() -> void:

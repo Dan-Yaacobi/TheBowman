@@ -62,6 +62,7 @@ func throw_pinecone() -> void:
 	cone.data.damage = roundi(pine_data.pinecone_damage * stats.damage_dealt_multiplier.value())
 	cone.data.knockback = pine_data.pinecone_knockback
 	cone.data.move_speed = roundi(pine_data.pinecone_speed)
+	cone.min_flight_time = pine_data.pinecone_min_flight_time
 	cone.global_position = throw_point.global_position
 	cone.target_position = _lead_target(cone.global_position, player)
 	cone.was_fired = true
@@ -74,7 +75,7 @@ func _lead_target(from: Vector2, player: CharacterBody2D) -> Vector2:
 	var target: Vector2 = player.global_position
 	var speed: float = maxf(pine_data.pinecone_speed, 1.0)
 	for i: int in 2:
-		var flight_time: float = from.distance_to(target) / speed
+		var flight_time: float = maxf(from.distance_to(target) / speed, pine_data.pinecone_min_flight_time)
 		target = player.global_position + player.velocity * flight_time * pine_data.lead_amount
 	return target
 

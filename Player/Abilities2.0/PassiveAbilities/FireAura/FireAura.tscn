@@ -1,37 +1,62 @@
 [gd_scene format=3 uid="uid://b0dj5ub6j4qqg"]
 
-[ext_resource type="Shader" uid="uid://c8pg73pywbl24" path="res://Player/Abilities2.0/PassiveAbilities/FireAura/fire_aura.gdshader" id="1_nmda3"]
 [ext_resource type="Script" uid="uid://dewcj6m1f36f4" path="res://Player/Abilities2.0/PassiveAbilities/FireAura/fire_aura.gd" id="2_8iila"]
+[ext_resource type="Texture2D" path="res://Player/Abilities2.0/PassiveAbilities/FireAura/Sprites/FireDash.png" id="3_fire"]
 [ext_resource type="PackedScene" uid="uid://ck8i7ukrq5afx" path="res://General Nodes/HurtBox/HurtBox.tscn" id="3_wfgoh"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8iila"]
-shader = ExtResource("1_nmda3")
-shader_parameter/strength = 1.0
-shader_parameter/ember_color = Color(0.6, 0.06, 0.02, 1)
-shader_parameter/flame_color = Color(1, 0.42, 0.05, 1)
-shader_parameter/core_color = Color(1, 0.93, 0.6, 1)
-shader_parameter/direction = Vector2(1, 0)
-shader_parameter/radius = 0.40300001751256
-shader_parameter/tail_length = 0.0
-shader_parameter/noise_scale = 5.9410002346975
-shader_parameter/noise_amount = 1.0
-shader_parameter/flow_speed = 3.0
-shader_parameter/glow_strength = 0.0
-shader_parameter/glow_falloff = 20.0
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
-[sub_resource type="Gradient" id="Gradient_wfgoh"]
+[sub_resource type="Animation" id="Animation_loop"]
+resource_name = "Loop"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
-gradient = SubResource("Gradient_wfgoh")
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fire"]
+_data = {
+&"Loop": SubResource("Animation_loop"),
+&"RESET": SubResource("Animation_reset")
+}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e83u5"]
-radius = 15.033297
+radius = 20.0
 
 [node name="FireAura" type="Sprite2D" unique_id=1812087518]
 z_index = 15
-material = SubResource("ShaderMaterial_8iila")
-texture = SubResource("GradientTexture2D_xrivr")
+texture_filter = 1
+texture = ExtResource("3_fire")
+offset = Vector2(-27.5, -2)
+hframes = 4
+vframes = 3
 script = ExtResource("2_8iila")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1203948871]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_fire")
 
 [node name="HurtBox" parent="." unique_id=1666250764 instance=ExtResource("3_wfgoh")]
 collision_mask = 140

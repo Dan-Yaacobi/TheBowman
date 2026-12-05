@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bne12vsibkgqs"]
 
-[ext_resource type="Shader" uid="uid://c8pg73pywbl24" path="res://Player/Abilities2.0/PassiveAbilities/FireAura/fire_aura.gdshader" id="1_1oliu"]
 [ext_resource type="Script" uid="uid://bqd150tbbmd01" path="res://Items/Equipments/equipment_data.gd" id="1_wi0de"]
 [ext_resource type="Script" uid="uid://cvcccmmmedxkr" path="res://Player/Abilities2.0/DashAbilities/FireDash/fire_dash_ability.gd" id="2_g0ax4"]
 [ext_resource type="PackedScene" uid="uid://djxch32a87fle" path="res://Items/Equipments/Equipment.tscn" id="3_sm0nm"]
@@ -11,7 +10,7 @@
 
 [sub_resource type="Resource" id="Resource_p5475"]
 script = ExtResource("2_g0ax4")
-aura_shader = ExtResource("1_1oliu")
+dash_power_bonus = 100.0
 trigger_type = 3
 metadata/_custom_type_script = "uid://cvcccmmmedxkr"
 
@@ -80,7 +79,7 @@ script = ExtResource("1_wi0de")
 display_name = "Fire Ring"
 name_color = Color(1, 0.34509805, 0, 1)
 texture = ExtResource("5_lhmcp")
-dropped_scale = 0.178
+dropped_scale = 0.35
 slot = 2
 color = 2
 ability = SubResource("Resource_p5475")

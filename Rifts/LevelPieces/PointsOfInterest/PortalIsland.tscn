@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bomravp1uvcde"]
+
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="1_mhmvt"]
+[ext_resource type="PackedScene" uid="uid://dn4wbtuany6er" path="res://Objects/Portal/Portal.tscn" id="2_mhmvt"]
+
+[node name="PortalIsland" type="Node2D" unique_id=663061800]
+
+[node name="Island" parent="." unique_id=1847265216 instance=ExtResource("1_mhmvt")]
+
+[node name="ExitPortal" parent="Island" unique_id=1166811293 instance=ExtResource("2_mhmvt")]
+z_index = 0
+position = Vector2(0, -25)
+destination = 3
+is_rift_portal = true

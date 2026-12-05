@@ -83,7 +83,9 @@ func drop_through_platform() -> void:
 		return
 	dropping = true
 	drop_start_y = player.position.y
-	player.position.y += 2.0
+	# Sink past the one-way margin; a rising island grows its margin by its rise (Island).
+	var platform_rise: float = maxf(0.0, -player.get_platform_velocity().y) * get_physics_process_delta_time()
+	player.position.y += 2.0 + platform_rise
 
 func handle_jumps() -> void:
 	jumps -= 1
