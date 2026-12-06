@@ -106,8 +106,7 @@ id = &"power"
 display_name = "Power"
 cycle = Array[ExtResource("1_ralak")]([SubResource("Resource_5i4eu"), SubResource("Resource_1f24j"), SubResource("Resource_ppbhg"), SubResource("Resource_rlg28")])
 base_cost = Dictionary[int, int]({
-0: 10,
-3: 5
+0: 15
 })
 milestone_cost = Dictionary[int, int]({
 4: 1

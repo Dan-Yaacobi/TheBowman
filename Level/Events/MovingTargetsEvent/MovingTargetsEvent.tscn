@@ -44,17 +44,9 @@ min_amount = 5
 max_amount = 15
 metadata/_custom_type_script = "uid://ccqmdbs3nwmrv"
 
-[sub_resource type="Resource" id="Resource_81c71"]
-script = ExtResource("8_nih8x")
-item = 3
-display_name = "Wood"
-min_amount = 11
-max_amount = 20
-metadata/_custom_type_script = "uid://ccqmdbs3nwmrv"
-
 [sub_resource type="Resource" id="Resource_eb2ja"]
 script = ExtResource("9_ltlrn")
-options = Array[ExtResource("8_nih8x")]([SubResource("Resource_nih8x"), SubResource("Resource_ltlrn"), SubResource("Resource_81c71")])
+options = Array[ExtResource("8_nih8x")]([SubResource("Resource_nih8x"), SubResource("Resource_ltlrn")])
 min_weight = 1
 metadata/_custom_type_script = "uid://dba23xg5cr0bo"
 

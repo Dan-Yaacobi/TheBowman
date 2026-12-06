@@ -13,7 +13,7 @@ id = &"blacksmith"
 display_name = "Blacksmith"
 description = "Forge known schematics into gear for your next run."
 cost = Dictionary[int, int]({
-3: 50,
+0: 50,
 2: 20
 })
 construct = NodePath("Blacksmith")

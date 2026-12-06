@@ -25,7 +25,7 @@ const BLACKSMITH_ID: StringName = &"blacksmith"
 const CRAFT_SKYSHARDS: int = 1
 ## Second craft material per slot. Keys are EquipmentData.slots (BOW, ARROW, RING).
 const CRAFT_MATERIALS: Dictionary[int, CustomVariables.items] = {
-	0: CustomVariables.items.WOOD,
+	0: CustomVariables.items.ESSENCE,
 	1: CustomVariables.items.COIN,
 	2: CustomVariables.items.ESSENCE,
 }

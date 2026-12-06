@@ -12,7 +12,7 @@ script = ExtResource("1_site")
 id = &"target_dummy"
 display_name = "Target Dummy"
 cost = Dictionary[int, int]({
-3: 5
+0: 5
 })
 construct = NodePath("TargetDummy")
 build_prompt = NodePath("BuildPrompt")

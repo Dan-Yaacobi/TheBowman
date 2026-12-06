@@ -13,7 +13,7 @@ id = &"disenchanting_table"
 display_name = "Disenchanting Table"
 description = "Break down the gear you find in rifts into resources. Every item you inspect counts, even the ones you leave behind."
 cost = Dictionary[int, int]({
-3: 40,
+0: 40,
 2: 20
 })
 construct = NodePath("DisenchantTable")

@@ -138,7 +138,7 @@ Lets the player start a run with one chosen item, without replacing what the run
 1. **Schematics drop in rifts** (combat and elite nodes). Enemies and chests have a small chance (one global base value, optional per-enemy/per-chest override). They're picked up **unidentified** and kept even on death.
 2. **The spirit reveals them.** The spirit shows a "!" while schematics are waiting. Talking to it reveals each one into a permanently known recipe. Schematics only ever reveal recipes you don't know yet; once every recipe is known, they stop dropping.
 3. **The blacksmith crafts.** A hub building (forge station, no NPC). Its menu lists known recipes. Crafting is mouse-only (Design Rule 9).
-- **Cost:** 1 Skyshard + a slot material: bows → wood, quivers → gold, rings → essence. The amount differs slightly per item.
+- **Cost:** 1 Skyshard + a slot material: bows → essence, quivers → gold, rings → essence. The amount differs slightly per item.
 - **One craft per run.** The forge locks after a craft and unlocks when the player dies in a rift and returns to the hub, or loads a saved game. Falling in the hub doesn't unlock it.
 - **Crafted items are always Common.** Run loot stays the stronger source of gear.
 - The crafted item drops at the forge. Not picked up before leaving = lost. Dying destroys it like any other item.

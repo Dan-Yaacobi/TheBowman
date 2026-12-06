@@ -13,8 +13,7 @@ id = &"altar"
 display_name = "Upgrade Altar"
 description = "Spend resources on permanent upgrades to power, health, mobility and your sword. Every few levels, a Skyshard milestone unlocks a new ability. Upgrades carry over into every run."
 cost = Dictionary[int, int]({
-0: 10,
-3: 10
+0: 20
 })
 construct = NodePath("UpgradeAltar")
 build_prompt = NodePath("BuildPrompt")

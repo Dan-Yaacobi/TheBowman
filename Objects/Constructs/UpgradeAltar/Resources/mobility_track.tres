@@ -86,8 +86,7 @@ id = &"mobility"
 display_name = "Mobility"
 cycle = Array[ExtResource("1_ljyyh")]([SubResource("Resource_move_a"), SubResource("Resource_dash_cd"), SubResource("Resource_move_b"), SubResource("Resource_dash_pw")])
 base_cost = Dictionary[int, int]({
-0: 8,
-3: 5
+0: 13
 })
 cost_growth = 1.2
 milestone_cost = Dictionary[int, int]({

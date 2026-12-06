@@ -4,7 +4,7 @@ class_name DisenchantConfig extends Resource
 
 ## Which resource each equipment slot breaks into.
 @export var slot_materials: Dictionary[EquipmentData.slots, CustomVariables.items] = {
-	EquipmentData.slots.BOW: CustomVariables.items.WOOD,
+	EquipmentData.slots.BOW: CustomVariables.items.ESSENCE,
 	EquipmentData.slots.ARROW: CustomVariables.items.ESSENCE,
 	EquipmentData.slots.RING: CustomVariables.items.COIN,
 }
