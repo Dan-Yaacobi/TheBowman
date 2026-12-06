@@ -19,6 +19,15 @@ signal rift_cleared
 @export var extra_pois: Array[PackedScene] = []
 @export_range(0,100,1,"suffix:%") var kills_required: float
 
+@export_group("Artifact Portal")
+## Chance this rift holds a bonus portal to a lore artifact event. It goes on a free island and
+## opens once the fight is cleared.
+@export_range(0.0, 1.0) var artifact_chance: float = 0.2
+@export var artifact_catalog: ArtifactCatalog
+## EventPortal.tscn
+@export var artifact_portal_scene: PackedScene
+@export_group("")
+
 ## Where the "enemies left" counter sits, relative to the exit portal's position.
 @export var exit_counter_offset: Vector2 = Vector2(0, -48)
 @onready var loot_manager: LootManager = $LootManager
@@ -26,6 +35,8 @@ signal rift_cleared
 
 var is_cleared: bool = false
 var _exit_counter: ExitLockCounter
+var _artifact_portal: EventPortal = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 ## Layout test (debug hub portal): no run state, free falls, a chosen or empty encounter.
 var _test_mode: bool = false
@@ -49,6 +60,8 @@ func extra_node_set_functions() -> void:
 		($FallingDeath as FallingDeath).costs_heart = false
 		add_child(LayoutTestSpawnPanel.new())
 	_place_pois()
+	if not _test_mode:
+		_place_artifact_portal()
 	if exit_portal == null:
 		push_error("%s: assign Exit Portal in the inspector" % name)
 	else:
@@ -87,6 +100,57 @@ func _place_pois() -> void:
 	for i: int in count:
 		if extra_pois[i] != null:
 			slots[i + 1].add_child(extra_pois[i].instantiate())
+
+
+## Rolls artifact_chance; on a hit, a locked portal to a still-missing artifact event goes on a
+## random free island (preferring ones without decorations).
+func _place_artifact_portal() -> void:
+	if artifact_catalog == null or artifact_portal_scene == null or _rng.randf() >= artifact_chance:
+		return
+	var event_scene: PackedScene = artifact_catalog.roll_event(_rng)
+	if event_scene == null:
+		return
+	var free: Array[Island] = []
+	var decorated: Array[Island] = []
+	for island: Island in _find_artifact_islands(self):
+		if island.has_game_object:
+			decorated.append(island)
+		else:
+			free.append(island)
+	var candidates: Array[Island] = free if not free.is_empty() else decorated
+	if candidates.is_empty():
+		return
+	var island: Island = candidates[_rng.randi_range(0, candidates.size() - 1)]
+	_artifact_portal = artifact_portal_scene.instantiate() as EventPortal
+	if _artifact_portal == null:
+		push_error("%s: Artifact Portal Scene is not an EventPortal" % name)
+		return
+	_artifact_portal.event_scene = event_scene
+	# A child of the island, so it rides it.
+	island.add_child(_artifact_portal)
+	_artifact_portal.position = island.event_portal_position.position
+	_artifact_portal.set_locked(true)
+
+
+## Islands that can hold the artifact portal: still ones outside PoiSlots with nothing on them.
+func _find_artifact_islands(root: Node) -> Array[Island]:
+	var found: Array[Island] = []
+	for child: Node in root.get_children():
+		if child is PoiSlot:
+			continue
+		if child is Island and _can_hold_artifact_portal(child as Island):
+			found.append(child)
+		found.append_array(_find_artifact_islands(child))
+	return found
+
+
+func _can_hold_artifact_portal(island: Island) -> bool:
+	if island.moving_island or island.crumbling or island.event_portal_position == null:
+		return false
+	for child: Node in island.get_children():
+		if child is Chest or child is NPC or child is Portal or child is EventPortal:
+			return false
+	return true
 
 
 func _find_poi_slots(root: Node) -> Array[PoiSlot]:
@@ -143,6 +207,8 @@ func _on_encounter_director_encounter_cleared() -> void:
 	if exit_portal:
 		exit_portal.set_locked(false)
 		CombatTextSpawner.spawn(exit_portal.global_position + Vector2(0, -30), "Cleared", Color.WHITE)
+	if is_instance_valid(_artifact_portal):
+		_artifact_portal.set_locked(false)
 	rift_cleared.emit()
 
 

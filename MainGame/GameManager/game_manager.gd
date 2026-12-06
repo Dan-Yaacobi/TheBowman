@@ -6,7 +6,7 @@ class_name GameManager extends Node2D
 @export_group("Run Structure v2")
 ## The hub portal starts a crossroads run instead of a procedural rift.
 @export var use_run_v2: bool = true
-@export var nodes_per_act: int = 5
+@export var nodes_per_act: int = 6
 
 const CROSSROADS_SCENE_PATH: String = "res://Rifts/RunV2/Crossroads/Crossroads.tscn"
 const EVENT_NODE_SCENE_PATH: String = "res://Rifts/RunV2/EventNode/EventNode.tscn"
@@ -22,7 +22,6 @@ var _is_transitioning: bool = false
 var _route: RunRoute = null
 ## The run as saved at the last crossroads (SaveService section "run"). Empty = no saved run.
 var _run_save: Dictionary = {}
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## True while a debug layout test is being played: its exit returns to the hub.
 var _layout_test: bool = false
 
@@ -213,18 +212,28 @@ func _go_to_crossroads(resumed: Dictionary = {}) -> void:
 		_restore_run(resumed)
 	_write_run_save()
 
-func _on_node_portal_entered(node: RunNodeData) -> void:
+## The portal's content (layout, event) was picked when its gate was rolled.
+func _on_node_portal_entered(node: RunNodeData, gate_index: int) -> void:
 	if _is_transitioning or _route == null or node == null:
 		return
-	var scene: PackedScene = node.pick_scene(_rng)
+	var content: PackedScene = null
+	if gate_index >= 0 and gate_index < _route.current_gate_content.size():
+		content = _route.current_gate_content[gate_index]
+	var scene: PackedScene = node.get_world_scene(content)
 	if scene == null:
-		push_error("Run node '%s' has no scene or layouts" % node.display_name)
+		push_error("Run node '%s' has no scene, or its gate has no content for it" % node.display_name)
 		return
 	var world: GameWorld = scene.instantiate() as GameWorld
 	if world == null:
 		push_error("Run node '%s' scene root is not a GameWorld" % node.display_name)
 		return
-	_route.enter_node(node)
+	if world is EventNode:
+		if content == null:
+			push_error("Run node '%s' has no event to play" % node.display_name)
+			world.free()
+			return
+		(world as EventNode).setup_event(content)
+	_route.enter_node(node, content)
 	# Set before the world is built: islands and portals read their biome from it.
 	PlayerManager.player.stats.rift_level = _route.get_equivalent_rift_level()
 	if world is RunNodeWorld:

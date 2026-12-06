@@ -64,7 +64,7 @@ signal add_arrow_effect(_effect: Effect)
 #signals that you went to the next rift level
 signal entered_rift_portal
 ## Run Structure v2: a crossroads portal was entered.
-signal node_portal_entered(node: RunNodeData)
+signal node_portal_entered(node: RunNodeData, gate_index: int)
 ## Debug: play one combat layout from the hub. encounter null + not empty = roll as usual.
 signal layout_test_requested(layout: PackedScene, encounter: EncounterSet, empty: bool, biome: int)
 ## Debug: play one event as an event node from the hub.

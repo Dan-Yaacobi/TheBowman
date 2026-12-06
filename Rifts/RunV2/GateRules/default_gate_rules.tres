@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="GateRules" format=3]
 
+[ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/act_plan.gd" id="1_re4tu"]
 [ext_resource type="Script" path="res://Rifts/RunV2/GateRules/gate_rules.gd" id="1_rules"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/GateRules/ActPlan/dirt_act_plan.tres" id="2_jx3w3"]
 
 [resource]
 script = ExtResource("1_rules")
+act_plans = Array[ExtResource("1_re4tu")]([ExtResource("2_jx3w3")])

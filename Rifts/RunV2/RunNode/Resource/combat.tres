@@ -1,13 +1,17 @@
 [gd_resource type="Resource" script_class="RunNodeData" format=3]
 
 [ext_resource type="Script" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="1_node"]
-[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatTestLayout.tscn" id="2_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout1.tscn" id="2_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout2.tscn" id="3_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout3.tscn" id="4_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout4.tscn" id="5_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout5.tscn" id="6_layout"]
 
 [resource]
 script = ExtResource("1_node")
 display_name = "Combat"
 type = 0
-layouts = Array[PackedScene]([ExtResource("2_layout")])
+layouts = Array[PackedScene]([ExtResource("2_layout"), ExtResource("3_layout"), ExtResource("4_layout"), ExtResource("5_layout"), ExtResource("6_layout")])
 danger = 1
 icon_text = "X"
 portal_color = Color(1, 0.75, 0.65, 1)

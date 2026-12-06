@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="ActPlan" format=3]
+
+[ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/gate_plan.gd" id="1_dp3x0"]
+[ext_resource type="Script" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="2_ofwhs"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/combat.tres" id="3_ki1ng"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/event.tres" id="4_cqkvj"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/elite.tres" id="5_arydo"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_pirate.tres" id="6_ka4ut"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_cleric.tres" id="7_v0840"]
+[ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/act_plan.gd" id="8_r8gml"]
+
+[sub_resource type="Resource" id="Resource_0shcd"]
+script = ExtResource("1_dp3x0")
+three_portal_chance = 0.0
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("3_ki1ng"): 1.0
+})
+forced_combat = true
+can_roll_forced_combat = false
+
+[sub_resource type="Resource" id="Resource_musyn"]
+script = ExtResource("1_dp3x0")
+three_portal_chance = 0.6
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("3_ki1ng"): 4.0,
+ExtResource("4_cqkvj"): 6.0
+})
+
+[sub_resource type="Resource" id="Resource_pii5w"]
+script = ExtResource("1_dp3x0")
+three_portal_chance = 0.7
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("3_ki1ng"): 4.0,
+ExtResource("4_cqkvj"): 5.0,
+ExtResource("5_arydo"): 1.5,
+ExtResource("6_ka4ut"): 1.0
+})
+
+[sub_resource type="Resource" id="Resource_cykcc"]
+script = ExtResource("1_dp3x0")
+three_portal_chance = 0.9
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("3_ki1ng"): 3.0,
+ExtResource("4_cqkvj"): 4.0,
+ExtResource("5_arydo"): 2.0,
+ExtResource("7_v0840"): 1.5,
+ExtResource("6_ka4ut"): 2.0
+})
+
+[sub_resource type="Resource" id="Resource_ub6m1"]
+script = ExtResource("1_dp3x0")
+three_portal_chance = 0.7
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("3_ki1ng"): 4.0,
+ExtResource("4_cqkvj"): 4.0,
+ExtResource("5_arydo"): 2.5,
+ExtResource("6_ka4ut"): 1.0
+})
+
+[sub_resource type="Resource" id="Resource_sroh8"]
+script = ExtResource("1_dp3x0")
+weights = Dictionary[ExtResource("2_ofwhs"), float]({
+ExtResource("5_arydo"): 1.5,
+ExtResource("6_ka4ut"): 1.5,
+ExtResource("4_cqkvj"): 1.0
+})
+guaranteed = Array[ExtResource("2_ofwhs")]([ExtResource("7_v0840")])
+require_combat = false
+can_roll_forced_combat = false
+
+[resource]
+script = ExtResource("8_r8gml")
+gates = Array[ExtResource("1_dp3x0")]([SubResource("Resource_0shcd"), SubResource("Resource_musyn"), SubResource("Resource_pii5w"), SubResource("Resource_cykcc"), SubResource("Resource_ub6m1"), SubResource("Resource_sroh8")])

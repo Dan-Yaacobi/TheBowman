@@ -9,10 +9,13 @@ class_name NodePortal extends EventPortal
 @export var telegraph_height: float = 30.0
 
 var node_data: RunNodeData
+## This portal's place in the route's current gate, which holds the content it leads to.
+var gate_index: int = -1
 
 
-func setup(_node_data: RunNodeData) -> void:
+func setup(_node_data: RunNodeData, _gate_index: int) -> void:
 	node_data = _node_data
+	gate_index = _gate_index
 
 
 func _ready() -> void:
@@ -32,7 +35,7 @@ func teleport_player() -> void:
 		CombatTextSpawner.spawn(global_position, missing, Color.WHITE)
 		return
 	EventBus.portal_entered_sound.emit()
-	EventBus.node_portal_entered.emit(node_data)
+	EventBus.node_portal_entered.emit(node_data, gate_index)
 
 
 ## Empty when the player can enter (bow and quiver equipped).

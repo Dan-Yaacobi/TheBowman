@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_ggvfo")
 scene = ExtResource("1_3tl7v")
+min_level = 2
 metadata/_custom_type_script = "uid://dlgy2cii5o354"

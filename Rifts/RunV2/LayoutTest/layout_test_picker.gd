@@ -1,7 +1,8 @@
 class_name LayoutTestPicker extends CanvasLayer
 ## Debug panel. LAYOUT mode: pick a combat layout (every scene in LAYOUT_DIR), its enemies
 ## (Random roll, Empty, or one encounter set from ENCOUNTER_DIR) and the biome.
-## EVENT mode: pick one of the event node's events (EVENT_NODE_PATH) and the biome.
+## EVENT mode: pick one of the run's events or elites (EVENT_NODES) or the artifact event, and
+## the biome.
 ## Pauses the game while open.
 
 enum Mode { LAYOUT, EVENT }
@@ -11,7 +12,13 @@ const ENCOUNTER_DIR: String = "res://Rifts/RunV2/Encounters/Resource/"
 const BIOMES: Array[String] = ["Dirt", "Snow", "Hell"]
 const RANDOM_LABEL: String = "Random"
 const EMPTY_LABEL: String = "Empty (no enemies)"
-const EVENT_NODE_PATH: String = "res://Rifts/RunV2/EventNode/EventNode.tscn"
+## Run nodes whose events the list shows, so it always matches what runs can roll.
+const EVENT_NODES: Array[String] = [
+	"res://Rifts/RunV2/RunNode/Resource/event.tres",
+	"res://Rifts/RunV2/RunNode/Resource/elite.tres",
+]
+## Artifact events appear behind bonus portals in combat rifts, not as nodes.
+const ARTIFACT_ENTRY_PATH: String = "res://Rifts/RiftGeneration/EventEntry/artifact_entry.tres"
 
 var mode: Mode = Mode.LAYOUT
 
@@ -68,22 +75,24 @@ func _build() -> void:
 	buttons.add_child(cancel)
 
 
-## The event node's own entries, so the list always matches what runs can roll.
 func _build_event_list(row: HBoxContainer) -> void:
 	_event_list = _add_list(row, "Event", Vector2(180, 160))
-	var host: EventNode = (load(EVENT_NODE_PATH) as PackedScene).instantiate() as EventNode
-	if host:
-		for entry: EventEntry in host.event_entries:
-			if entry == null:
-				continue
-			_event_entries.append(entry)
-			if entry.artifact_catalog:
-				_event_list.add_item("Artifact (next missing)")
-			elif entry.scene:
-				_event_list.add_item(entry.scene.resource_path.get_file().trim_suffix(".tscn"))
-			else:
-				_event_list.add_item(entry.resource_path.get_file())
-		host.free()
+	var entries: Array[EventEntry] = []
+	for path: String in EVENT_NODES:
+		var node: RunNodeData = load(path) as RunNodeData
+		if node:
+			entries.append_array(node.events)
+	entries.append(load(ARTIFACT_ENTRY_PATH) as EventEntry)
+	for entry: EventEntry in entries:
+		if entry == null:
+			continue
+		_event_entries.append(entry)
+		if entry.artifact_catalog:
+			_event_list.add_item("Artifact (next missing)")
+		elif entry.scene:
+			_event_list.add_item(entry.scene.resource_path.get_file().trim_suffix(".tscn"))
+		else:
+			_event_list.add_item(entry.resource_path.get_file())
 	if _event_list.item_count > 0:
 		_event_list.select(0)
 

@@ -13,20 +13,27 @@ var current_node: RunNodeData = null
 var history: Array[RunNodeData] = []
 ## The portals of the crossroads being visited. Rolled once per visit, so a reload shows the same gate.
 var current_gate: Array[RunNodeData] = []
+## The content (layout, event) behind each portal of current_gate, same order.
+var current_gate_content: Array[PackedScene] = []
 ## Gates rolled this run.
 var gates_rolled: int = 0
-## Times each event was picked this run (event repeat penalty).
-var event_picks: Dictionary[EventEntry, int] = {}
+## Layouts and events played this act; no-repeat nodes don't offer them again until next act.
+var used_content: Array[PackedScene] = []
+## Surprise forced-combat gates rolled this act.
+var forced_rolled_in_act: int = 0
 
 
 func _init(_nodes_per_act: int) -> void:
 	nodes_per_act = maxi(_nodes_per_act, 1)
 
 
-func enter_node(node: RunNodeData) -> void:
+func enter_node(node: RunNodeData, content: PackedScene) -> void:
 	current_node = node
 	history.append(node)
+	if content and node.has_content_pool():
+		used_content.append(content)
 	current_gate.clear()
+	current_gate_content.clear()
 
 
 func complete_node() -> void:
@@ -48,6 +55,9 @@ func finish_act() -> void:
 	nodes_done_in_act = 0
 	current_node = null
 	current_gate.clear()
+	current_gate_content.clear()
+	used_content.clear()
+	forced_rolled_in_act = 0
 
 
 func is_run_finished() -> bool:
@@ -58,11 +68,18 @@ func get_biome() -> Rift.Type:
 	return clampi(act_index, 0, Rift.Type.size() - 1) as Rift.Type
 
 
-## Non-combat nodes (events, rests) taken in a row, most recent first.
+## The nodes finished in the current act, in order.
+func act_history() -> Array[RunNodeData]:
+	var start: int = maxi(history.size() - nodes_done_in_act - (1 if current_node else 0), 0)
+	return history.slice(start)
+
+
+## Non-combat nodes (events, rests) taken in a row this act, most recent first.
 func non_combat_streak() -> int:
 	var streak: int = 0
-	for i: int in range(history.size() - 1, -1, -1):
-		var type: RunNodeData.Type = history[i].type
+	var taken: Array[RunNodeData] = act_history()
+	for i: int in range(taken.size() - 1, -1, -1):
+		var type: RunNodeData.Type = taken[i].type
 		if type == RunNodeData.Type.COMBAT or type == RunNodeData.Type.ELITE:
 			break
 		streak += 1
@@ -83,18 +100,16 @@ func get_equivalent_rift_level() -> int:
 # --- Save ---
 
 func to_save() -> Dictionary:
-	var picks: Dictionary = {}
-	for entry: EventEntry in event_picks:
-		if entry.resource_path != "":
-			picks[entry.resource_path] = event_picks[entry]
 	return {
 		"nodes_per_act": nodes_per_act,
 		"act": act_index,
 		"done": nodes_done_in_act,
 		"history": _paths(history),
 		"gate": _paths(current_gate),
+		"gate_content": _scene_paths(current_gate_content),
 		"gates_rolled": gates_rolled,
-		"event_picks": picks,
+		"used_content": _scene_paths(used_content),
+		"forced_rolled": forced_rolled_in_act,
 	}
 
 ## Null if the data is empty. Nodes or events that no longer exist are skipped.
@@ -106,13 +121,14 @@ static func from_save(data: Dictionary) -> RunRoute:
 	route.nodes_done_in_act = int(data.get("done", 0))
 	route.gates_rolled = int(data.get("gates_rolled", 0))
 	route.history = _load_nodes(data.get("history", []))
-	route.current_gate = _load_nodes(data.get("gate", []))
-	var picks: Dictionary = data.get("event_picks", {})
-	for path: String in picks:
-		if ResourceLoader.exists(path):
-			var entry: EventEntry = load(path) as EventEntry
-			if entry:
-				route.event_picks[entry] = int(picks[path])
+	route.forced_rolled_in_act = int(data.get("forced_rolled", 0))
+	route.used_content = _load_scenes(data.get("used_content", []))
+	var gate: Array[RunNodeData] = _load_nodes(data.get("gate", []))
+	var content: Array[PackedScene] = _load_scenes(data.get("gate_content", []))
+	# A gate whose nodes or content changed since the save is rolled again.
+	if _is_gate_intact(gate, content, (data.get("gate", []) as Array).size()):
+		route.current_gate = gate
+		route.current_gate_content = content
 	return route
 
 static func _paths(nodes: Array[RunNodeData]) -> Array:
@@ -120,6 +136,29 @@ static func _paths(nodes: Array[RunNodeData]) -> Array:
 	for node: RunNodeData in nodes:
 		if node and node.resource_path != "":
 			out.append(node.resource_path)
+	return out
+
+static func _is_gate_intact(gate: Array[RunNodeData], content: Array[PackedScene], saved_size: int) -> bool:
+	if gate.size() != saved_size or content.size() != saved_size:
+		return false
+	for i: int in gate.size():
+		if gate[i].has_content_pool() and content[i] == null:
+			return false
+	return true
+
+## Empty strings keep the slot of portals without content.
+static func _scene_paths(scenes: Array[PackedScene]) -> Array:
+	var out: Array = []
+	for scene: PackedScene in scenes:
+		out.append(scene.resource_path if scene else "")
+	return out
+
+## Unknown paths load as null, so slots stay aligned with the gate.
+static func _load_scenes(paths: Array) -> Array[PackedScene]:
+	var out: Array[PackedScene] = []
+	for raw: Variant in paths:
+		var path: String = str(raw)
+		out.append(load(path) as PackedScene if path != "" and ResourceLoader.exists(path) else null)
 	return out
 
 static func _load_nodes(paths: Array) -> Array[RunNodeData]:
