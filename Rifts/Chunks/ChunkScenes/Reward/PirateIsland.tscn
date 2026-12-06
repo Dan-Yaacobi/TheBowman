@@ -35,6 +35,7 @@ shape = SubResource("RectangleShape2D_xchvw")
 position = Vector2(0, -1)
 
 [node name="Pirate" parent="Island" unique_id=2050973323 instance=ExtResource("5_4bv0v")]
-position = Vector2(-1, -17)
+position = Vector2(0, -22)
+scale = Vector2(0.75, 0.75)
 
 [editable path="Bounds"]

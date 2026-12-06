@@ -2,24 +2,16 @@
 
 [ext_resource type="Script" uid="uid://w2tqlh7aswid" path="res://Objects/Scenes/chest.gd" id="1_526wg"]
 [ext_resource type="Script" uid="uid://dpi6xu2twbnpw" path="res://Objects/object_data.gd" id="2_xj16g"]
-[ext_resource type="Texture2D" path="res://Objects/Sprites/GrandChest.png" id="3_grand"]
-[ext_resource type="Shader" path="res://Objects/Scenes/chest_light_beam.gdshader" id="4_beam"]
+[ext_resource type="Texture2D" uid="uid://3y8oaw70tmd6" path="res://Objects/Sprites/GrandChest.png" id="3_grand"]
+[ext_resource type="Shader" uid="uid://e1g01un7hs6q" path="res://Objects/Scenes/chest_light_beam.gdshader" id="4_beam"]
 [ext_resource type="Texture2D" uid="uid://cvomifa28xhvn" path="res://Objects/FallingObjects/Sprites/twinkle.png" id="5_twink"]
 [ext_resource type="PackedScene" uid="uid://cnbkaef1d5h88" path="res://General Nodes/KeyPressHelper/Keyboard Press Helper.tscn" id="6_keyhp"]
-[ext_resource type="AudioStream" path="res://Audio/Objects/chest_open.ogg" id="7_opensnd"]
+[ext_resource type="AudioStream" uid="uid://61ib08g3n62w" path="res://Audio/Objects/chest_open.ogg" id="7_opensnd"]
 
 [sub_resource type="Resource" id="Resource_yy256"]
 script = ExtResource("2_xj16g")
 interactable = true
 metadata/_custom_type_script = "uid://dpi6xu2twbnpw"
-
-[sub_resource type="Gradient" id="Gradient_beamwhite"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_beam"]
-gradient = SubResource("Gradient_beamwhite")
-width = 90
-height = 500
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
 shader = ExtResource("4_beam")
@@ -45,6 +37,14 @@ shader_parameter/glow_strength = 0.9
 shader_parameter/glow_pulse = 0.15
 shader_parameter/pixel_grid = Vector2(36, 200)
 shader_parameter/alpha_steps = 5.0
+
+[sub_resource type="Gradient" id="Gradient_beamwhite"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_beam"]
+gradient = SubResource("Gradient_beamwhite")
+width = 90
+height = 500
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sparkle"]
 blend_mode = 1
@@ -187,16 +187,17 @@ _data = {
 [node name="Chest" type="Node2D" unique_id=84532828]
 scale = Vector2(0.4, 0.4)
 script = ExtResource("1_526wg")
+open_sound = ExtResource("7_opensnd")
 data = SubResource("Resource_yy256")
 avg_coin_drop = 10
-open_sound = ExtResource("7_opensnd")
+equipment_drop_chance = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1568725658]
 texture = ExtResource("3_grand")
 offset = Vector2(0, -8)
 hframes = 9
 
-[node name="LightBeam" type="Sprite2D" parent="."]
+[node name="LightBeam" type="Sprite2D" parent="." unique_id=927952756]
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 material = SubResource("ShaderMaterial_beam")
@@ -206,7 +207,7 @@ texture = SubResource("GradientTexture2D_beam")
 centered = false
 offset = Vector2(-45, -500)
 
-[node name="Sparkles" type="CPUParticles2D" parent="."]
+[node name="Sparkles" type="CPUParticles2D" parent="." unique_id=209111439]
 z_index = 1
 material = SubResource("CanvasItemMaterial_sparkle")
 position = Vector2(0, -12)
@@ -231,14 +232,14 @@ scale_amount_min = 0.4
 scale_amount_curve = SubResource("Curve_sparkle")
 color_ramp = SubResource("Gradient_sparkle")
 
-[node name="InteractionArea" type="Area2D" parent="."]
+[node name="InteractionArea" type="Area2D" parent="." unique_id=32524399]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1021281215]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_interact")
 
-[node name="KeyboardPressHelper" parent="." instance=ExtResource("6_keyhp")]
+[node name="KeyboardPressHelper" parent="." unique_id=300642514 instance=ExtResource("6_keyhp")]
 offset_left = -20.0
 offset_top = -85.0
 offset_right = -20.0

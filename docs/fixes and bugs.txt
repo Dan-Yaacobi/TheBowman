@@ -1,8 +1,1 @@
-getting hurt during swinging cause a visual bug where the sword and its effect are visible despite not swinging, pretty rare bug.
-
-vases drop too much gold as well as chests, unbalanced compared to the how much the upgrades cost - my issue is i think things should cost less and resources should be less plentiful because each run you have to break like 100+ objects which is too grindy
-
-
-
-post-finish:
-controller integration - big one, the biggest caveat is making the aim. only solution i can think of is the joystick because it needs 360
+dying with a debuff on remains when you respawn at base. make sure respawning get rids of all debuffs on player and then fully heals him.

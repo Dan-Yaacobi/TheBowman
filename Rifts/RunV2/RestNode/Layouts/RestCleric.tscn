@@ -1,42 +1,74 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ieeaywkvd076"]
 
-[ext_resource type="Script" path="res://Rifts/RunV2/RestNode/rest_node.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://General Nodes/PlayerSpawn.tscn" id="2_spawn"]
-[ext_resource type="PackedScene" path="res://Level/Islands/Island.tscn" id="3_island"]
-[ext_resource type="PackedScene" path="res://Rifts/Chunks/Utility/FallingDeath/FallingDeath.tscn" id="4_death"]
+[ext_resource type="Script" uid="uid://cygdyskdvaj24" path="res://Rifts/RunV2/RestNode/rest_node.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cmq0egwvp55s2" path="res://General Nodes/PlayerSpawn.tscn" id="2_spawn"]
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="3_island"]
+[ext_resource type="PackedScene" uid="uid://dre264ek5xw44" path="res://Rifts/Chunks/Utility/FallingDeath/FallingDeath.tscn" id="4_death"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/dirt_sky.tres" id="5_dirt"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/snow_sky.tres" id="6_snow"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/hell_sky.tres" id="7_hell"]
-[ext_resource type="Script" path="res://MainGame/sky_colors.gd" id="8_skyscript"]
-[ext_resource type="PackedScene" path="res://Objects/Portal/Portal.tscn" id="9_portal"]
-[ext_resource type="PackedScene" path="res://Items/LootManager/LootManager.tscn" id="10_loot"]
-[ext_resource type="PackedScene" path="res://Rifts/Chunks/ChunkScenes/Reward/ClericIsland.tscn" id="11_npc"]
+[ext_resource type="Script" uid="uid://viwygaov6sfn" path="res://MainGame/sky_colors.gd" id="8_skyscript"]
+[ext_resource type="PackedScene" uid="uid://dn4wbtuany6er" path="res://Objects/Portal/Portal.tscn" id="9_portal"]
+[ext_resource type="PackedScene" uid="uid://brk4k1xmci30m" path="res://Items/LootManager/LootManager.tscn" id="10_loot"]
+[ext_resource type="PackedScene" uid="uid://b3upx2qoakq2e" path="res://Rifts/Chunks/ChunkScenes/Reward/ClericIsland.tscn" id="11_npc"]
 
-[node name="RestCleric" type="Node2D"]
+[node name="RestCleric" type="Node2D" unique_id=94153917]
 script = ExtResource("1_script")
 sky_colors = Array[ExtResource("8_skyscript")]([ExtResource("5_dirt"), ExtResource("6_snow"), ExtResource("7_hell")])
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("2_spawn")]
-position = Vector2(0, 122)
+[node name="ClericIsland" parent="." unique_id=135346070 instance=ExtResource("11_npc")]
+position = Vector2(-62, 150)
 
-[node name="LootManager" parent="." instance=ExtResource("10_loot")]
+[node name="PlayerSpawn" parent="." unique_id=479723653 instance=ExtResource("2_spawn")]
+position = Vector2(7, 124)
 
-[node name="FallingDeath" parent="." instance=ExtResource("4_death")]
+[node name="LootManager" parent="." unique_id=1156964562 instance=ExtResource("10_loot")]
+
+[node name="FallingDeath" parent="." unique_id=368970882 instance=ExtResource("4_death")]
 position = Vector2(70, 560)
 
-[node name="Islands" type="Node2D" parent="."]
+[node name="Islands" type="Node2D" parent="." unique_id=1713184996]
 
-[node name="SpawnIsland" parent="Islands" instance=ExtResource("3_island")]
-position = Vector2(0, 160)
+[node name="SpawnIsland" parent="Islands" unique_id=2083643460 instance=ExtResource("3_island")]
+position = Vector2(5, 160)
 start_island = true
 
-[node name="ExitIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="SpawnIsland2" parent="Islands" unique_id=1847265216 instance=ExtResource("3_island")]
+position = Vector2(63, 196)
+start_island = true
+
+[node name="SpawnIsland3" parent="Islands" unique_id=1386825910 instance=ExtResource("3_island")]
+position = Vector2(132, 223)
+start_island = true
+
+[node name="SpawnIsland4" parent="Islands" unique_id=59409981 instance=ExtResource("3_island")]
+position = Vector2(221, 91)
+start_island = true
+
+[node name="SpawnIsland5" parent="Islands" unique_id=519920234 instance=ExtResource("3_island")]
+position = Vector2(-126, 86)
+start_island = true
+
+[node name="SpawnIsland6" parent="Islands" unique_id=1500352559 instance=ExtResource("3_island")]
+position = Vector2(-131, 198)
+start_island = true
+
+[node name="SpawnIsland7" parent="Islands" unique_id=1459347898 instance=ExtResource("3_island")]
+position = Vector2(-41, 33)
+start_island = true
+
+[node name="SpawnIsland8" parent="Islands" unique_id=1128720443 instance=ExtResource("3_island")]
+position = Vector2(165, 23)
+start_island = true
+
+[node name="SpawnIsland9" parent="Islands" unique_id=633629096 instance=ExtResource("3_island")]
+position = Vector2(349, 107)
+start_island = true
+
+[node name="ExitIsland" parent="Islands" unique_id=1721916314 instance=ExtResource("3_island")]
 position = Vector2(140, 160)
 
-[node name="ClericIsland" parent="." instance=ExtResource("11_npc")]
-position = Vector2(70, 160)
-
-[node name="ExitPortal" parent="." instance=ExtResource("9_portal")]
+[node name="ExitPortal" parent="." unique_id=2115785582 instance=ExtResource("9_portal")]
 z_index = 0
 position = Vector2(140, 134)
 destination = 3
