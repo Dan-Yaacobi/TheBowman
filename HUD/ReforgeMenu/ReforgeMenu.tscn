@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://HUD/ReforgeMenu/reforge_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://Items/Other/Magic Essence/MagicEssence.png" id="2_ess"]
+[ext_resource type="Texture2D" path="res://Items/Other/Magic Essence/Sprites/essence_bottle.png" id="2_ess"]
 
 [node name="ReforgeMenu" type="Control"]
 layout_mode = 3

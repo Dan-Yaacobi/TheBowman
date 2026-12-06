@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4i0r6qefrhek" path="res://Objects/Constructs/build_prompt.gd" id="1_776oc"]
 [ext_resource type="Texture2D" uid="uid://dy6l2rnyg3e8k" path="res://HUD/CoinSingle.png" id="2_f0c6u"]
-[ext_resource type="Texture2D" uid="uid://buh16w0ltsbsq" path="res://Items/Other/Magic Essence/MagicEssence.png" id="3_cdtjw"]
+[ext_resource type="Texture2D" path="res://Items/Other/Magic Essence/Sprites/essence_bottle.png" id="3_cdtjw"]
 [ext_resource type="Texture2D" uid="uid://c8w7ra2bx751u" path="res://Items/Other/Wood/Wood.png" id="4_771yd"]
 [ext_resource type="Texture2D" uid="uid://bcf3c3ber6hlg" path="res://Items/Other/SkyShard/SkyShard.png" id="5_tm40e"]
 

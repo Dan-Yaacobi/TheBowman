@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b4tx132oeg6im" path="res://HUD/resource_hud.gd" id="1_h4icc"]
 [ext_resource type="PackedScene" uid="uid://c5sbtn45yu5dc" path="res://HUD/ItemHud.tscn" id="2_1a8yl"]
 [ext_resource type="Texture2D" uid="uid://dy6l2rnyg3e8k" path="res://HUD/CoinSingle.png" id="2_h4icc"]
-[ext_resource type="Texture2D" uid="uid://buh16w0ltsbsq" path="res://Items/Other/Magic Essence/MagicEssence.png" id="4_anr2b"]
+[ext_resource type="Texture2D" path="res://Items/Other/Magic Essence/Sprites/essence_bottle.png" id="4_anr2b"]
 [ext_resource type="Texture2D" uid="uid://bcf3c3ber6hlg" path="res://Items/Other/SkyShard/SkyShard.png" id="5_sudpg"]
 [ext_resource type="Texture2D" path="res://HUD/Sprites/FoundItems.png" id="6_found"]
 
