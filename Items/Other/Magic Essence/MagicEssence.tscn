@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dkpeki7avuhrx"]
 
 [ext_resource type="Script" uid="uid://demxei11rsqb5" path="res://Items/Other/Magic Essence/magic_essence.gd" id="1_ncf7m"]
-[ext_resource type="Texture2D" path="res://Items/Other/Magic Essence/Sprites/essence_wriggle.png" id="2_o4elu"]
+[ext_resource type="Texture2D" uid="uid://cnx154pqgmwtu" path="res://Items/Other/Magic Essence/Sprites/essence_wriggle.png" id="2_o4elu"]
 [ext_resource type="Texture2D" uid="uid://cvjlka7kqmpx2" path="res://Particles/Twinkle.png" id="3_uvmtm"]
-[ext_resource type="AudioStream" path="res://Audio/Items/essence_pickup.ogg" id="snd_pick"]
-[ext_resource type="AudioStream" path="res://Audio/Items/essence_drop.ogg" id="snd_drop"]
+[ext_resource type="AudioStream" uid="uid://b5qslv2mjiidj" path="res://Audio/Items/essence_drop.ogg" id="snd_drop"]
+[ext_resource type="AudioStream" uid="uid://wkfptw0owknd" path="res://Audio/Items/essence_pickup.ogg" id="snd_pick"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o4elu"]
 atlas = ExtResource("2_o4elu")
@@ -86,7 +86,7 @@ offsets = PackedFloat32Array(0, 0.47297296)
 colors = PackedColorArray(0.2509804, 0.05882353, 0.5803922, 1, 1, 1, 1, 1)
 
 [node name="MagicEssence" type="Node2D" unique_id=967061751]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.45, 0.45)
 script = ExtResource("1_ncf7m")
 turn_smoothing = 40.0
 speed_smoothing = 20.0
@@ -128,7 +128,7 @@ texture = ExtResource("3_uvmtm")
 lifetime = 2.0
 speed_scale = 0.5
 emission_shape = 2
-emission_sphere_radius = 3.0
+emission_sphere_radius = 37.58
 gravity = Vector2(0, 0)
 angular_velocity_max = 180.0
 scale_amount_curve = SubResource("Curve_nuysd")

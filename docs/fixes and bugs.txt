@@ -1,1 +1,19 @@
-dying with a debuff on remains when you respawn at base. make sure respawning get rids of all debuffs on player and then fully heals him.
+on the storm_network.gd in line 51 there was a bug that crashed the game:
+E 0:09:17:158   StormNetwork._physics_process: Attempt to call function 'is_alive' in base 'previously freed' on a null instance.
+  <GDScript Source>storm_network.gd:51 @ StormNetwork._physics_process()
+  <Stack Trace> storm_network.gd:51 @ _physics_process()
+happens when an enemy who died had a rod on him i believe.
+
+another bug on line 75 produces this error many times:
+E 0:00:26:254   storm_network.gd:75 @ _prune(): Condition "!_p->typed_key.validate(key, "erase")" is true. Returning: false
+  <C++ Source>  core/variant/dictionary.cpp:250 @ erase()
+  <Stack Trace> storm_network.gd:75 @ _prune()
+                storm_network.gd:55 @ _physics_process()
+E 0:00:26:254   storm_network.gd:75 @ _prune(): Attempted to erase an invalid (previously freed?) object instance into a 'TypedDictionary.Key'.
+  <C++ Error>   Method/function failed. Returning: false
+  <C++ Source>  ./core/variant/container_type_validate.h:97 @ _internal_validate_object()
+  <Stack Trace> storm_network.gd:75 @ _prune()
+                storm_network.gd:55 @ _physics_process()
+
+
+need to add combat layer difficulty which also decides how late or early in the rift progression it appears(we don't want harder ones to appear first)

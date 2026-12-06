@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bjymyaayri6v6" path="res://Rifts/LevelPieces/PointsOfInterest/PoiSlot.tscn" id="4_r1pip"]
 [ext_resource type="PackedScene" uid="uid://cchd8nts0ia0l" path="res://Rifts/LevelPieces/Pieces/SinglePiece.tscn" id="5_cram5"]
 
-[node name="CombatTestLayout" unique_id=1910479145 node_paths=PackedStringArray("exit_portal") instance=ExtResource("1_base")]
-exit_portal = NodePath("")
+[node name="CombatTestLayout" unique_id=1910479145 instance=ExtResource("1_base")]
 
 [node name="PlayerSpawn" parent="." index="0"]
 position = Vector2(-79, 104)
@@ -17,44 +16,51 @@ position = Vector2(-79, 142)
 start_island = true
 
 [node name="Moving" parent="Islands" index="1" unique_id=1847265216 instance=ExtResource("2_island")]
+position = Vector2(715, 135)
+start_island = true
+moving_island = true
+move_offset = Vector2(250, 0)
+move_trigger = 1
+
+[node name="Moving2" parent="Islands" index="2" unique_id=1692105928 instance=ExtResource("2_island")]
 position = Vector2(-10, 141)
 start_island = true
 moving_island = true
-move_offset = Vector2(900, 0)
+move_offset = Vector2(420, 0)
 move_trigger = 1
 
-[node name="PoiSlot" parent="Islands" index="2" unique_id=561272814 instance=ExtResource("4_r1pip")]
+[node name="PoiSlot" parent="Islands" index="3" unique_id=561272814 instance=ExtResource("4_r1pip")]
 position = Vector2(768, -54)
 
-[node name="PoiSlot3" parent="Islands" index="3" unique_id=854262143 instance=ExtResource("4_r1pip")]
-position = Vector2(1101, 176)
+[node name="PoiSlot3" parent="Islands" index="4" unique_id=854262143 instance=ExtResource("4_r1pip")]
+position = Vector2(1155, 176)
 
-[node name="PoiSlot2" parent="Islands" index="4" unique_id=1463679582 instance=ExtResource("4_r1pip")]
+[node name="PoiSlot2" parent="Islands" index="5" unique_id=1463679582 instance=ExtResource("4_r1pip")]
 position = Vector2(355, -32)
 
-[node name="LevelPiece" parent="Islands" index="5" unique_id=392526761 instance=ExtResource("5_cram5")]
+[node name="LevelPiece" parent="Islands" index="6" unique_id=392526761 instance=ExtResource("5_cram5")]
 position = Vector2(424, 0)
 
-[node name="LevelPiece2" parent="Islands" index="6" unique_id=668560248 instance=ExtResource("5_cram5")]
+[node name="LevelPiece2" parent="Islands" index="7" unique_id=668560248 instance=ExtResource("5_cram5")]
 position = Vector2(501, 44)
 
-[node name="LevelPiece3" parent="Islands" index="7" unique_id=108010477 instance=ExtResource("5_cram5")]
+[node name="LevelPiece3" parent="Islands" index="8" unique_id=108010477 instance=ExtResource("5_cram5")]
 position = Vector2(471, 89)
 
-[node name="LevelPiece4" parent="Islands" index="8" unique_id=1662302255 instance=ExtResource("5_cram5")]
+[node name="LevelPiece4" parent="Islands" index="9" unique_id=1662302255 instance=ExtResource("5_cram5")]
 position = Vector2(622, 44)
 
-[node name="LevelPiece5" parent="Islands" index="9" unique_id=844853043 instance=ExtResource("5_cram5")]
+[node name="LevelPiece5" parent="Islands" index="10" unique_id=844853043 instance=ExtResource("5_cram5")]
 position = Vector2(699, 0)
 
-[node name="LevelPiece6" parent="Islands" index="10" unique_id=753004118 instance=ExtResource("5_cram5")]
+[node name="LevelPiece6" parent="Islands" index="11" unique_id=753004118 instance=ExtResource("5_cram5")]
 position = Vector2(657, 89)
 
-[node name="LevelPiece7" parent="Islands" index="11" unique_id=1374290368 instance=ExtResource("5_cram5")]
-position = Vector2(941, 132)
+[node name="LevelPiece7" parent="Islands" index="12" unique_id=1374290368 instance=ExtResource("5_cram5")]
+position = Vector2(995, 132)
 
-[node name="LevelPiece8" parent="Islands" index="12" unique_id=122149951 instance=ExtResource("5_cram5")]
-position = Vector2(985, 176)
+[node name="LevelPiece8" parent="Islands" index="13" unique_id=122149951 instance=ExtResource("5_cram5")]
+position = Vector2(1039, 176)
 
 [node name="AirRight8" parent="SpawnMarkers" index="0" unique_id=751699409 instance=ExtResource("3_marker")]
 position = Vector2(558, -46)
