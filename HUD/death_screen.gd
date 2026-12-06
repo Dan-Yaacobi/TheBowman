@@ -19,7 +19,6 @@ const COLOR_LOST: Color = Color("e0645a")
 const RESOURCE_ORDER: Array[CustomVariables.items] = [
 	CustomVariables.items.COIN,
 	CustomVariables.items.ESSENCE,
-	CustomVariables.items.WOOD,
 	CustomVariables.items.SKYSHARD,
 	CustomVariables.items.POTION,
 	CustomVariables.items.COLOR_SCROLL,

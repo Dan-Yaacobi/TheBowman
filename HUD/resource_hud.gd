@@ -1,7 +1,6 @@
 class_name ResourceHud extends Control
 
 @onready var coin: ItemHud = $HBoxContainer5/Coin
-@onready var wood: ItemHud = $HBoxContainer5/Wood
 @onready var essence: ItemHud = $HBoxContainer5/Essence
 @onready var sky_shard: ItemHud = $HBoxContainer5/SkyShard
 ## Run tally for the disenchanting table. Hidden until the table is built.
@@ -20,7 +19,6 @@ class_name ResourceHud extends Control
 
 @onready var _huds: Dictionary[CustomVariables.items, ItemHud] = {
 	CustomVariables.items.COIN: coin,
-	CustomVariables.items.WOOD: wood,
 	CustomVariables.items.ESSENCE: essence,
 	CustomVariables.items.SKYSHARD: sky_shard,
 }
@@ -38,8 +36,8 @@ func _refresh_all() -> void:
 ## Pass animate = false when filling in saved values on load.
 func update_amount(amount: int, item: CustomVariables.items, animate: bool = true) -> void:
 	var hud: ItemHud = _huds.get(item)
+	# Items without a counter (wood) aren't shown.
 	if hud == null:
-		push_warning("ResourceHud has no ItemHud for item %s" % item)
 		return
 	hud.set_amount(amount, animate)
 
