@@ -6,9 +6,10 @@ class_name NodePortal extends EventPortal
 ## Portal size added per danger level.
 @export var size_per_danger: float = 0.15
 ## World pixels above the portal's center where the icon and name sit.
-@export var telegraph_height: float = 30.0
+@export var telegraph_height: float = 52.0
 ## Look of the boss portal shown at the crossroads after an act's last node.
-@export var boss_color: Color = Color(1.0, 0.35, 0.3, 1.0)
+@export var boss_sheet: Texture2D
+@export var boss_icon: Texture2D
 @export_range(0, 3) var boss_danger: int = 3
 
 var node_data: RunNodeData
@@ -30,15 +31,36 @@ func setup_boss() -> void:
 func _ready() -> void:
 	super._ready()
 	if leads_to_boss:
-		animated_sprite_2d.self_modulate = boss_color
+		_set_sheet(boss_sheet)
 		scale *= 1.0 + size_per_danger * boss_danger
-		_add_telegraph("Boss", "", null)
+		_add_telegraph("Boss", "", boss_icon)
 		return
 	if node_data == null:
 		return
-	animated_sprite_2d.self_modulate = node_data.portal_color
+	if node_data.portal_sheet:
+		_set_sheet(node_data.portal_sheet)
+	else:
+		animated_sprite_2d.self_modulate = node_data.portal_color
 	scale *= 1.0 + size_per_danger * node_data.danger
 	_add_telegraph(node_data.display_name, node_data.icon_text, node_data.icon)
+
+
+## Swaps the spin animation onto a recoloured sheet with the base sheet's layout.
+func _set_sheet(sheet: Texture2D) -> void:
+	if sheet == null:
+		return
+	var frames: SpriteFrames = animated_sprite_2d.sprite_frames.duplicate()
+	for anim: StringName in frames.get_animation_names():
+		for i: int in frames.get_frame_count(anim):
+			var atlas: AtlasTexture = frames.get_frame_texture(anim, i) as AtlasTexture
+			if atlas == null:
+				continue
+			var swapped: AtlasTexture = atlas.duplicate()
+			swapped.atlas = sheet
+			frames.set_frame(anim, i, swapped, frames.get_frame_duration(anim, i))
+	var anim_name: StringName = animated_sprite_2d.animation
+	animated_sprite_2d.sprite_frames = frames
+	animated_sprite_2d.play(anim_name)
 
 
 func teleport_player() -> void:
@@ -75,13 +97,14 @@ func _add_telegraph(display_name: String, icon_text: String, icon_texture: Textu
 	holder.scale = Vector2.ONE / scale
 	holder.position = Vector2(0.0, -telegraph_height / scale.y)
 	add_child(holder)
-	var text: String = display_name
 	if icon_texture:
+		# The symbol says what's behind the portal; no words.
 		var icon: Sprite2D = Sprite2D.new()
 		icon.texture = icon_texture
-		icon.position = Vector2(0, -12)
 		holder.add_child(icon)
-	elif icon_text != "":
+		return
+	var text: String = display_name
+	if icon_text != "":
 		text = "[%s]  %s" % [icon_text, text]
 	var label: Label = Label.new()
 	label.text = text

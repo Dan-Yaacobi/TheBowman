@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout3.tscn" id="4_layout"]
 [ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout4.tscn" id="5_layout"]
 [ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout5.tscn" id="6_layout"]
+[ext_resource type="Texture2D" path="res://Rifts/RunV2/NodePortal/Sprites/icon_combat.png" id="90_icon"]
 
 [resource]
 script = ExtResource("1_node")
@@ -13,5 +14,6 @@ display_name = "Combat"
 type = 0
 layouts = Array[PackedScene]([ExtResource("2_layout"), ExtResource("3_layout"), ExtResource("4_layout"), ExtResource("5_layout"), ExtResource("6_layout")])
 danger = 1
+icon = ExtResource("90_icon")
 icon_text = "X"
-portal_color = Color(1, 0.75, 0.65, 1)
+portal_color = Color(1, 1, 1, 1)
