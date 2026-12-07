@@ -21,7 +21,6 @@ func Enter() -> void:
 
 func Exit() -> void:
 	rooted.hardened = false
-	rooted.reset_sleep_timer()
 	rooted.on_dormant_changed(false)
 
 

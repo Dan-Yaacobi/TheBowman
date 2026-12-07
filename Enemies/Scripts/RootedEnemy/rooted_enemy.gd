@@ -1,13 +1,13 @@
 class_name RootedEnemy extends Enemy
 ## An enemy rooted on an island: it only falls onto its island and rides it, and knockback
-## never moves it. Sleeps (RootedDormantState, hardened) until the player comes close.
+## never moves it. Sleeps (RootedDormantState, hardened) until the player comes close, then
+## stays awake for good.
 
 @export var gravity: float = 600.0
 
 var rooted_data: RootedEnemyData
 ## Set by request_wake(); the dormant state wakes on it.
 var wake_requested: bool = false
-var _away_time: float = 0.0
 
 
 func extra_ready_functions() -> void:
@@ -41,17 +41,8 @@ func on_dormant_changed(_dormant: bool) -> void:
 	pass
 
 
-## Call every frame while awake: true once the player has stayed out of sleep_range for sleep_delay.
-func should_sleep(delta: float) -> bool:
-	if calculate_distance_to_player() > rooted_data.sleep_range:
-		_away_time += delta
-	else:
-		_away_time = 0.0
-	return _away_time >= rooted_data.sleep_delay
-
-
-func reset_sleep_timer() -> void:
-	_away_time = 0.0
+func is_player_in_attack_range() -> bool:
+	return calculate_distance_to_player() <= rooted_data.attack_range
 
 
 ## Combat rifts: its spawn marker activated.
