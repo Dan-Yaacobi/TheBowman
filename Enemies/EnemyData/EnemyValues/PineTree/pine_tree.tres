@@ -17,6 +17,7 @@ script = ExtResource("3_stat")
 [resource]
 script = ExtResource("1_data")
 pinecone_scene = ExtResource("2_cone")
+throw_cooldown = 0.88
 display_name = "Pine Tree"
 max_hp = 300
 move_speed = SubResource("Stat_speed")
