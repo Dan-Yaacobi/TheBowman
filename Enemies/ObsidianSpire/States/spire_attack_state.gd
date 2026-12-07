@@ -1,7 +1,8 @@
 class_name SpireAttackState extends EnemyState
 ## Awake: charges (glowing brighter) for charge_time, bursts, waits burst_cooldown, repeats.
-## Falls back asleep once the player has stayed out of sleep_range for sleep_delay.
+## Only starts a new charge while the player is in attack_range; out of range it waits.
 
+## Unused: rooted enemies no longer fall back asleep. Remove once cleared in ObsidianSpire.tscn.
 @export var sleep_state: EnemyState
 
 var spire: ObsidianSpire
@@ -26,8 +27,6 @@ func Exit() -> void:
 
 func Physics(delta: float) -> EnemyState:
 	var data: ObsidianSpireData = spire.spire_data
-	if spire.should_sleep(delta):
-		return sleep_state
 	_time_left -= delta
 	if _charging:
 		spire.set_glow(1.0 - _time_left / maxf(data.charge_time, 0.01))
@@ -36,7 +35,7 @@ func Physics(delta: float) -> EnemyState:
 			spire.set_glow(0.0)
 			_charging = false
 			_time_left = data.burst_cooldown
-	elif _time_left <= 0.0:
+	elif _time_left <= 0.0 and spire.is_player_in_attack_range():
 		_start_charge()
 	return null
 

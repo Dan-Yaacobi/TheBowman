@@ -1,8 +1,9 @@
 class_name PineAttackState extends EnemyState
 ## Awake: throws a pinecone every throw_cooldown, swipes when the player is right next to it,
-## and falls back asleep once the player has stayed out of sleep_range for sleep_delay.
+## and waits while the player is out of attack_range.
 
 @export var swipe_state: EnemyState
+## Unused: rooted enemies no longer fall back asleep. Remove once cleared in PineTree.tscn.
 @export var sleep_state: EnemyState
 
 var pine: PineTree
@@ -23,8 +24,6 @@ func Enter() -> void:
 func Physics(delta: float) -> EnemyState:
 	var data: PineTreeData = pine.pine_data
 	pine.face_the_player()
-	if pine.should_sleep(delta):
-		return sleep_state
 	if pine.swipe_cooldown_left <= 0.0 and pine.is_player_in_swipe_range():
 		return swipe_state
 	if _windup_left >= 0.0:
@@ -35,7 +34,7 @@ func Physics(delta: float) -> EnemyState:
 			pine.animation_player.play(&"Idle")
 		return null
 	_throw_cooldown_left -= delta
-	if _throw_cooldown_left <= 0.0 and pine.calculate_distance_to_player() <= data.sleep_range:
+	if _throw_cooldown_left <= 0.0 and pine.is_player_in_attack_range():
 		_windup_left = data.throw_windup
 		pine.animation_player.play(&"Throw", -1, 0.35 / maxf(data.throw_windup, 0.01))
 	return null

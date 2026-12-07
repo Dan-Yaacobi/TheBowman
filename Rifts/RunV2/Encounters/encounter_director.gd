@@ -137,13 +137,13 @@ func _place(entry: EnemyEntry, marker: SpawnMarker) -> void:
 	EventBus.enemy_summoned.emit(enemy)
 
 
-## Ground enemies wake by their own range too (also after falling back asleep); the marker's
+## Ground enemies wake by their own range too (a golem also after falling back asleep); the marker's
 ## radius replaces it so the layout decides when they wake. stats is this enemy's own copy.
 func _use_marker_wake_range(enemy: Enemy, radius: float) -> void:
 	if enemy.stats is RootedEnemyData:
 		var rooted: RootedEnemyData = enemy.stats as RootedEnemyData
-		# Keep the same gap between waking and falling back asleep
-		rooted.sleep_range = maxf(rooted.sleep_range, radius + rooted.sleep_range - rooted.wake_range)
+		# Keep the same gap between waking and attacking range
+		rooted.attack_range = maxf(rooted.attack_range, radius + rooted.attack_range - rooted.wake_range)
 		rooted.wake_range = radius
 	elif enemy.stats is RockGolemData:
 		(enemy.stats as RockGolemData).wake_range = radius
