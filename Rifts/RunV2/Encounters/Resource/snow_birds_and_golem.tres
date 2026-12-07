@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterSet" format=3]
+
+[ext_resource type="Script" uid="uid://djdn5ixu2gavx" path="res://Rifts/RunV2/Encounters/encounter_set.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://lq0131vpkgfn" path="res://Rifts/RiftEnemySpawner/EnemyEntry/enemy_entry.gd" id="3_entry"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_bird_entry.tres" id="4_a"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_orb_entry.tres" id="5_b"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_golem_entry.tres" id="6_golem"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/pine_tree_entry.tres" id="7_rooted"]
+
+[resource]
+script = ExtResource("1_set")
+display_name = "Frost birds and a golem (test)"
+biomes = 2
+enemies = Dictionary[ExtResource("3_entry"), int]({
+ExtResource("4_a"): 2,
+ExtResource("5_b"): 1,
+ExtResource("6_golem"): 1,
+ExtResource("7_rooted"): 1
+})

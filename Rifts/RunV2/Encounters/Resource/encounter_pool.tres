@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://ciqrttk6bqqwf" path="res://Rifts/RunV2/Encounters/encounter_pool.gd" id="1_pool"]
 [ext_resource type="Script" uid="uid://djdn5ixu2gavx" path="res://Rifts/RunV2/Encounters/encounter_set.gd" id="2_set"]
 [ext_resource type="Resource" uid="uid://dfw2quidbakvp" path="res://Rifts/RunV2/Encounters/Resource/dirt_apples_and_golem.tres" id="3_dirt"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/snow_birds_and_golem.tres" id="4_snow"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/hell_imps_and_golem.tres" id="5_hell"]
 
 [resource]
 script = ExtResource("1_pool")
-sets = Array[ExtResource("2_set")]([ExtResource("3_dirt")])
+sets = Array[ExtResource("2_set")]([ExtResource("3_dirt"), ExtResource("4_snow"), ExtResource("5_hell")])
