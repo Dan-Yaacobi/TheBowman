@@ -1,62 +1,62 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://80wiv7oxv45m"]
 
-[ext_resource type="Script" path="res://Rifts/RunV2/Crossroads/crossroads.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://General Nodes/PlayerSpawn.tscn" id="2_spawn"]
-[ext_resource type="PackedScene" path="res://Level/Islands/Island.tscn" id="3_island"]
-[ext_resource type="PackedScene" path="res://Rifts/Chunks/Utility/FallingDeath/FallingDeath.tscn" id="4_death"]
+[ext_resource type="Script" uid="uid://dtj8awsmamqy3" path="res://Rifts/RunV2/Crossroads/crossroads.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cmq0egwvp55s2" path="res://General Nodes/PlayerSpawn.tscn" id="2_spawn"]
+[ext_resource type="PackedScene" uid="uid://bnq5ivogfkh6w" path="res://Level/Islands/Island.tscn" id="3_island"]
+[ext_resource type="PackedScene" uid="uid://dre264ek5xw44" path="res://Rifts/Chunks/Utility/FallingDeath/FallingDeath.tscn" id="4_death"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/dirt_sky.tres" id="5_dirt"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/snow_sky.tres" id="6_snow"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Resource/Skies/hell_sky.tres" id="7_hell"]
-[ext_resource type="Script" path="res://MainGame/sky_colors.gd" id="8_skyscript"]
+[ext_resource type="Script" uid="uid://viwygaov6sfn" path="res://MainGame/sky_colors.gd" id="8_skyscript"]
 [ext_resource type="PackedScene" path="res://Rifts/RunV2/NodePortal/NodePortal.tscn" id="9_portal"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/GateRules/default_gate_rules.tres" id="16_rules"]
 
-[node name="Crossroads" type="Node2D"]
+[node name="Crossroads" type="Node2D" unique_id=440364088]
 script = ExtResource("1_script")
 node_portal_scene = ExtResource("9_portal")
 gate_rules = ExtResource("16_rules")
-counts_as_node = false
 sky_colors = Array[ExtResource("8_skyscript")]([ExtResource("5_dirt"), ExtResource("6_snow"), ExtResource("7_hell")])
+counts_as_node = false
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("2_spawn")]
+[node name="PlayerSpawn" parent="." unique_id=1117430371 instance=ExtResource("2_spawn")]
 position = Vector2(0, 122)
 
-[node name="FallingDeath" parent="." instance=ExtResource("4_death")]
+[node name="FallingDeath" parent="." unique_id=920114453 instance=ExtResource("4_death")]
 position = Vector2(0, 560)
 
-[node name="Islands" type="Node2D" parent="."]
+[node name="Islands" type="Node2D" parent="." unique_id=2008508239]
 
-[node name="SpawnIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="SpawnIsland" parent="Islands" unique_id=420284957 instance=ExtResource("3_island")]
 position = Vector2(0, 160)
 start_island = true
 
-[node name="LeftIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="LeftIsland" parent="Islands" unique_id=1189363701 instance=ExtResource("3_island")]
 position = Vector2(-60, 160)
 
-[node name="FarLeftIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="FarLeftIsland" parent="Islands" unique_id=852403373 instance=ExtResource("3_island")]
 position = Vector2(-120, 150)
 
-[node name="RightIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="RightIsland" parent="Islands" unique_id=941209887 instance=ExtResource("3_island")]
 position = Vector2(60, 160)
 
-[node name="FarRightIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="FarRightIsland" parent="Islands" unique_id=2145336435 instance=ExtResource("3_island")]
 position = Vector2(120, 150)
 
-[node name="TopIsland" parent="Islands" instance=ExtResource("3_island")]
+[node name="TopIsland" parent="Islands" unique_id=972798190 instance=ExtResource("3_island")]
 position = Vector2(0, 100)
 
-[node name="PortalSlots" type="Node2D" parent="."]
+[node name="PortalSlots" type="Node2D" parent="." unique_id=1018829735]
 
-[node name="SlotLeft" type="Marker2D" parent="PortalSlots"]
+[node name="SlotLeft" type="Marker2D" parent="PortalSlots" unique_id=450551644]
 position = Vector2(-120, 119)
 
-[node name="SlotRight" type="Marker2D" parent="PortalSlots"]
+[node name="SlotRight" type="Marker2D" parent="PortalSlots" unique_id=619787053]
 position = Vector2(120, 119)
 
-[node name="SlotTop" type="Marker2D" parent="PortalSlots"]
+[node name="SlotTop" type="Marker2D" parent="PortalSlots" unique_id=2026296511]
 position = Vector2(0, 69)
 
-[node name="InfoLabel" type="Label" parent="."]
+[node name="InfoLabel" type="Label" parent="." unique_id=2008361795]
 offset_left = -80.0
 offset_top = 176.0
 offset_right = 80.0
@@ -64,5 +64,6 @@ offset_bottom = 190.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 8
-text = "Crossroads"
+text = "
+"
 horizontal_alignment = 1

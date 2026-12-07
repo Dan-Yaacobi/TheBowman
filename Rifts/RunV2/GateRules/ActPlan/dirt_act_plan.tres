@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="ActPlan" format=3]
+[gd_resource type="Resource" script_class="ActPlan" format=3 uid="uid://byk2ednpws5au"]
 
-[ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/gate_plan.gd" id="1_dp3x0"]
-[ext_resource type="Script" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="2_ofwhs"]
+[ext_resource type="Script" uid="uid://c3na3w1odkvb5" path="res://Rifts/RunV2/GateRules/ActPlan/gate_plan.gd" id="1_dp3x0"]
+[ext_resource type="Script" uid="uid://bn51u21sj08q6" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="2_ofwhs"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/combat.tres" id="3_ki1ng"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/event.tres" id="4_cqkvj"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/elite.tres" id="5_arydo"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_pirate.tres" id="6_ka4ut"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_cleric.tres" id="7_v0840"]
-[ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/act_plan.gd" id="8_r8gml"]
+[ext_resource type="Script" uid="uid://h34u0osyxtjk" path="res://Rifts/RunV2/GateRules/ActPlan/act_plan.gd" id="8_r8gml"]
 
 [sub_resource type="Resource" id="Resource_0shcd"]
 script = ExtResource("1_dp3x0")

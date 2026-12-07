@@ -19,7 +19,7 @@ start_island = true
 position = Vector2(715, 135)
 start_island = true
 moving_island = true
-move_offset = Vector2(250, 0)
+move_offset = Vector2(220, 0)
 move_trigger = 1
 
 [node name="Moving2" parent="Islands" index="2" unique_id=1692105928 instance=ExtResource("2_island")]
