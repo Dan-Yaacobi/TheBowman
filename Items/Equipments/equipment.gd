@@ -9,6 +9,9 @@ class_name Equipment extends RigidBody2D
 
 var data: EquipmentData
 var is_landed: bool = false
+## Sideways drop impulse set by the world when several items drop at once, so they land apart.
+## Zero = a lone drop with a small random push.
+var drop_spread: float = 0.0
 var _ground_glow: ItemGlow
 
 func _ready() -> void:
@@ -21,7 +24,8 @@ func _ready() -> void:
 	set_data()
 	
 func apply_drop_impulse() -> void:
-	apply_impulse(Vector2(randf_range(-30, 30), -400))
+	var side: float = randf_range(-30, 30) if is_zero_approx(drop_spread) else drop_spread + randf_range(-10, 10)
+	apply_impulse(Vector2(side, -400))
 	
 func equip_to_player() -> void:
 	PlayerManager.player.set_equipped_in_slot(data.slot, data)

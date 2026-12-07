@@ -132,6 +132,9 @@ func _transition_to(next_world: GameWorld) -> void:
 	await _fade_out_and_pause()
 
 	if next_world is MainMenu:
+		# A won run ends here, behind the fade: run gear, scrolls and buffs go, as on death.
+		if _route != null and _route.is_run_finished():
+			PlayerManager.player.reset_run()
 		PlayerManager.player.stats.rift_level = 0
 		_route = null
 		_layout_test = false
@@ -248,6 +251,7 @@ func _on_route_exit_portal_entered() -> void:
 		_route.finish_act()
 		if _route.is_run_finished():
 			# The hell boss exit leads to the Tower once it exists; back to the hub until then.
+			EventBus.run_won.emit()
 			change_game_world(GameWorlds.worlds.Main_Menu)
 			return
 		_go_to_crossroads()

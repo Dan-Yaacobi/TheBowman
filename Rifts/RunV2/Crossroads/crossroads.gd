@@ -5,7 +5,6 @@ class_name Crossroads extends RunNodeWorld
 @export var gate_rules: GateRules
 
 @onready var portal_slots: Node2D = $PortalSlots
-@onready var info_label: Label = $InfoLabel
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -16,12 +15,10 @@ func extra_node_set_functions() -> void:
 		route = RunRoute.new(6)
 	if route.is_act_finished():
 		_place_boss_portal()
-		info_label.text = "Act %d  -  the boss awaits" % [route.act_index + 1]
 		return
 	if route.current_gate.is_empty():
 		gate_rules.roll_gate(route, rng)
 	_place_portals(route.current_gate)
-	info_label.text = "Act %d  -  %d nodes to the boss" % [route.act_index + 1, route.nodes_left_in_act()]
 
 
 ## 2 portals use the side slots; 3 use all of them.
