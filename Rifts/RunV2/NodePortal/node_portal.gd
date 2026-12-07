@@ -7,6 +7,8 @@ class_name NodePortal extends EventPortal
 @export var size_per_danger: float = 0.15
 ## World pixels above the portal's center where the icon and name sit.
 @export var telegraph_height: float = 52.0
+## World scale of the icon above the portal; 0.6 matches the portal's own pixel size.
+@export var icon_scale: float = 0.6
 ## Look of the boss portal shown at the crossroads after an act's last node.
 @export var boss_sheet: Texture2D
 @export var boss_icon: Texture2D
@@ -101,6 +103,7 @@ func _add_telegraph(display_name: String, icon_text: String, icon_texture: Textu
 		# The symbol says what's behind the portal; no words.
 		var icon: Sprite2D = Sprite2D.new()
 		icon.texture = icon_texture
+		icon.scale = Vector2(icon_scale, icon_scale)
 		holder.add_child(icon)
 		return
 	var text: String = display_name
