@@ -253,10 +253,8 @@ func _on_route_exit_portal_entered() -> void:
 		_go_to_crossroads()
 		return
 	_route.complete_node()
-	if _route.is_act_finished():
-		change_to_scene(_draw_boss())
-	else:
-		_go_to_crossroads()
+	# After the act's last node the crossroads offers only the boss portal.
+	_go_to_crossroads()
 
 # --- Run save (crossroads) ---
 
