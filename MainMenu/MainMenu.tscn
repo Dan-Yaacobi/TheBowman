@@ -156,10 +156,6 @@ position = Vector2(386, 68)
 position = Vector2(469, 151)
 description = "Break down the gear you find in into resources. "
 
-[node name="EventPortal" parent="." unique_id=620797059 instance=ExtResource("16_5lv0r")]
-position = Vector2(248, 86)
-event_scene = ExtResource("17_24r6y")
-
 [node name="DebugOnly" type="Node2D" parent="." unique_id=1800496540]
 script = ExtResource("25_debugonly")
 
@@ -169,10 +165,15 @@ position = Vector2(287, 91)
 event_scene = ExtResource("26_enemytest")
 one_shot = false
 
-[node name="LayoutTestPortal" parent="DebugOnly" instance=ExtResource("27_layouttest")]
+[node name="LayoutTestPortal" parent="DebugOnly" unique_id=1571465214 instance=ExtResource("27_layouttest")]
 position = Vector2(340, 58)
+mode = 0
 
-[node name="EventTestPortal" parent="DebugOnly" instance=ExtResource("27_layouttest")]
+[node name="EventTestPortal" parent="DebugOnly" unique_id=1636324284 instance=ExtResource("27_layouttest")]
 modulate = Color(0.55, 0.75, 1, 1)
 position = Vector2(348, 125)
 mode = 1
+
+[node name="EventPortal" parent="DebugOnly" unique_id=620797059 instance=ExtResource("16_5lv0r")]
+position = Vector2(248, 86)
+event_scene = ExtResource("17_24r6y")
