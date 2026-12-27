@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="1_node"]
 [ext_resource type="PackedScene" path="res://Rifts/RunV2/RestNode/Layouts/RestPirate.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://Rifts/RunV2/NodePortal/Sprites/icon_shop.png" id="90_icon"]
+[ext_resource type="Texture2D" path="res://Objects/Portal/Sprites/Variants/portal_pirate.png" id="91_sheet"]
 
 [resource]
 script = ExtResource("1_node")
@@ -10,5 +12,7 @@ type = 3
 scene = ExtResource("2_scene")
 danger = 0
 max_per_act = 1
+icon = ExtResource("90_icon")
+portal_sheet = ExtResource("91_sheet")
 icon_text = "$"
 portal_color = Color(1, 0.85, 0.45, 1)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds4chwwrya8ul"
-path="res://.godot/imported/Essence.png-ffdf7edfa416c01105938ea8383ccbde.ctex"
+uid="uid://j8npcg1qx2co"
+path="res://.godot/imported/icon_cleric.png-8c69143cb0b65569728999941cbe0f55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Items/Other/Magic Essence/Essence.png"
-dest_files=["res://.godot/imported/Essence.png-ffdf7edfa416c01105938ea8383ccbde.ctex"]
+source_file="res://Rifts/RunV2/NodePortal/Sprites/icon_cleric.png"
+dest_files=["res://.godot/imported/icon_cleric.png-8c69143cb0b65569728999941cbe0f55.ctex"]
 
 [params]
 

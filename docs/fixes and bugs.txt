@@ -17,3 +17,9 @@ E 0:00:26:254   storm_network.gd:75 @ _prune(): Attempted to erase an invalid (p
 
 
 need to add combat layer difficulty which also decides how late or early in the rift progression it appears(we don't want harder ones to appear first)
+
+hornet's nest string position is off.
+
+fix hell island's collision
+
+some frost islands are slightly cut off on the right

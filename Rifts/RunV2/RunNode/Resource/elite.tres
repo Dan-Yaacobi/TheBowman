@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://Rifts/RiftGeneration/EventEntry/event_entry.gd" id="3_entry"]
 [ext_resource type="Resource" path="res://Rifts/RiftGeneration/EventEntry/apple_boss_entry.tres" id="4_apple"]
 [ext_resource type="Resource" path="res://Rifts/RiftGeneration/EventEntry/bird_boss_entry.tres" id="5_bird"]
+[ext_resource type="Texture2D" path="res://Rifts/RunV2/NodePortal/Sprites/icon_elite.png" id="90_icon"]
+[ext_resource type="Texture2D" path="res://Objects/Portal/Sprites/Variants/portal_elite.png" id="91_sheet"]
 
 [resource]
 script = ExtResource("1_node")
@@ -15,5 +17,7 @@ events = Array[ExtResource("3_entry")]([ExtResource("4_apple"), ExtResource("5_b
 no_repeats = false
 max_per_act = 2
 danger = 2
+icon = ExtResource("90_icon")
+portal_sheet = ExtResource("91_sheet")
 icon_text = "!"
 portal_color = Color(1, 0.45, 0.4, 1)

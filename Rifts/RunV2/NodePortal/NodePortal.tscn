@@ -2,7 +2,11 @@
 
 [ext_resource type="PackedScene" path="res://Objects/Portal/EventPortal.tscn" id="1_portal"]
 [ext_resource type="Script" path="res://Rifts/RunV2/NodePortal/node_portal.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://Objects/Portal/Sprites/Variants/portal_boss.png" id="3_boss_sheet"]
+[ext_resource type="Texture2D" path="res://Rifts/RunV2/NodePortal/Sprites/icon_boss.png" id="4_boss_icon"]
 
 [node name="NodePortal" instance=ExtResource("1_portal")]
 script = ExtResource("2_script")
+boss_sheet = ExtResource("3_boss_sheet")
+boss_icon = ExtResource("4_boss_icon")
 one_shot = false

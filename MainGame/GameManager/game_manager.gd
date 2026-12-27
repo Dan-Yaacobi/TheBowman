@@ -132,6 +132,9 @@ func _transition_to(next_world: GameWorld) -> void:
 	await _fade_out_and_pause()
 
 	if next_world is MainMenu:
+		# A won run ends here, behind the fade: run gear, scrolls and buffs go, as on death.
+		if _route != null and _route.is_run_finished():
+			PlayerManager.player.reset_run()
 		PlayerManager.player.stats.rift_level = 0
 		_route = null
 		_layout_test = false
@@ -253,19 +256,16 @@ func _on_route_exit_portal_entered() -> void:
 		_go_to_crossroads()
 		return
 	_route.complete_node()
-	if _route.is_act_finished():
-		change_to_scene(_draw_boss())
-	else:
-		_go_to_crossroads()
+	# After the act's last node the crossroads offers only the boss portal.
+	_go_to_crossroads()
 
 ## The run is won: RunTracker records it and the summary screen shows it over the hub. Like a
-## death, the run's gear is stripped and the forge unlocks. Same order as a death: the fade
-## starts, then the summary opens (and pauses) over it.
+## death, the forge unlocks; the run's gear is stripped in _transition_to, behind the fade.
+## Same order as a death: the fade starts, then the summary opens (and pauses) over it.
 func _win_run() -> void:
 	change_game_world(GameWorlds.worlds.Main_Menu)
 	EventBus.run_won.emit()
 	await EventBus.world_ready
-	PlayerManager.player.reset_run()
 	Crafting.crafted_this_run = false
 
 # --- Run save (crossroads) ---

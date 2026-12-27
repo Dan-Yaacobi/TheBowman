@@ -20,7 +20,7 @@ const HAZE_SHADER_PATH: String = "res://MainGame/DistantIslands/distant_haze.gds
 @export var layout_seed: int = 7
 @export_group("Final Tower")
 ## The wizard's tower, always on the horizon. Too far away to parallax: it sits at a fixed
-## spot on screen behind the islands and grows as the run gets closer to it.
+## spot on screen behind the islands and is bigger the closer the run gets to it.
 @export var tower_texture: Texture2D
 ## Screen spot of the tower's base, as a fraction of the view (0,0 = top-left).
 @export var tower_anchor: Vector2 = Vector2(0.8, 0.8)
@@ -29,11 +29,9 @@ const HAZE_SHADER_PATH: String = "res://MainGame/DistantIslands/distant_haze.gds
 @export var tower_end_height: float = 0.65
 @export var tower_haze: float = 0.35
 @export var tower_alpha: float = 0.75
-@export var tower_grow_time: float = 1.5
 
 var _materials: Array[ShaderMaterial] = []
 var _tower: Sprite2D
-var _tower_tween: Tween
 
 func _ready() -> void:
 	z_index = -20
@@ -72,14 +70,12 @@ func _tower_scale() -> float:
 	var height: float = lerpf(tower_start_height, tower_end_height, progress)
 	return height * get_viewport().get_visible_rect().size.y / tower_texture.get_height()
 
-## Sky changes come with every new world, so the tower grows then.
-func _grow_tower() -> void:
+## Sky changes come with every new world while the screen is faded out, so the tower takes
+## its new size then, before the player can see it.
+func _resize_tower() -> void:
 	if _tower == null:
 		return
-	if _tower_tween:
-		_tower_tween.kill()
-	_tower_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_tower_tween.tween_property(_tower, ^"scale", Vector2.ONE * _tower_scale(), tower_grow_time)
+	_tower.scale = Vector2.ONE * _tower_scale()
 
 func _build_layers() -> void:
 	if island_textures.is_empty():
@@ -129,4 +125,4 @@ func _on_event_bus_change_sky_color(sky_colors: SkyColors) -> void:
 	var haze: Color = sky_colors.get_haze_color()
 	for mat: ShaderMaterial in _materials:
 		mat.set_shader_parameter("haze_color", haze)
-	_grow_tower()
+	_resize_tower()

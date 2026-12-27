@@ -25,11 +25,14 @@ enum Type { COMBAT, ELITE, EVENT, REST }
 @export_group("Telegraph")
 ## 0 = safe (rest) .. 3 = very dangerous. Drives portal size and particle density.
 @export_range(0, 3) var danger: int = 1
-## Shown above the portal. Placeholder until reward icons exist.
+## Shown above the portal: what's behind it, as a symbol.
 @export var icon: Texture2D
 ## Shown above the portal when there's no icon.
 @export var icon_text: String = ""
+## Tint for the portal when it has no portal_sheet of its own.
 @export var portal_color: Color = Color.WHITE
+## Recoloured portal sprite sheet, same layout as the base portal sheet. Empty = base sheet tinted by portal_color.
+@export var portal_sheet: Texture2D
 
 
 func appears_in(biome: int) -> bool:

@@ -5,7 +5,9 @@
 [ext_resource type="Resource" uid="uid://dfw2quidbakvp" path="res://Rifts/RunV2/Encounters/Resource/dirt_apples_and_golem.tres" id="3_dirt"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/snow_frost_mix.tres" id="4_snow"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/hell_fire_mix.tres" id="5_hell"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/snow_birds_and_golem.tres" id="6_snow"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/Encounters/Resource/hell_imps_and_golem.tres" id="7_hell"]
 
 [resource]
 script = ExtResource("1_pool")
-sets = Array[ExtResource("2_set")]([ExtResource("3_dirt"), ExtResource("4_snow"), ExtResource("5_hell")])
+sets = Array[ExtResource("2_set")]([ExtResource("3_dirt"), ExtResource("4_snow"), ExtResource("5_hell"), ExtResource("6_snow"), ExtResource("7_hell")])

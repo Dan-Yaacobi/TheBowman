@@ -67,11 +67,11 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 8.0
+"speed": 14.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y6rwh"]
-radius = 236.66666
+radius = 446.26
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5yd7k"]
 radius = 3.0
@@ -100,7 +100,7 @@ dropped_sound = ExtResource("snd_drop")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1540766523]
 sprite_frames = SubResource("SpriteFrames_xrivr")
 autoplay = "default"
-frame_progress = 0.79565334
+frame_progress = 0.23954758
 
 [node name="MagnetArea" type="Area2D" parent="." unique_id=1129579687]
 collision_layer = 0

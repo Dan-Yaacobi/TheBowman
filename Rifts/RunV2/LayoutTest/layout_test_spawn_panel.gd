@@ -43,10 +43,10 @@ func _spawn_position(entry: EnemyEntry) -> Vector2:
 		var island: Island = _nearest_island(player_pos)
 		if island:
 			return island.get_top_center() + Vector2(0, -12)
-	var offset: Vector2 = FLYER_OFFSET
+	var _offset: Vector2 = FLYER_OFFSET
 	if randf() < 0.5:
-		offset.x = -offset.x
-	return player_pos + offset
+		_offset.x = -_offset.x
+	return player_pos + _offset
 
 
 func _nearest_island(from: Vector2) -> Island:

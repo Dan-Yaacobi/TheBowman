@@ -4,6 +4,6 @@ class_name RootedEnemyData extends EnemyData
 @export_subgroup("Rooted")
 ## Wakes when the player gets this close (pixels)
 @export var wake_range: float = 150.0
-## Goes back to sleep after the player has been further than this for sleep_delay seconds
-@export var sleep_range: float = 220.0
-@export var sleep_delay: float = 3.0
+## Attacks only while the player is this close. Once awake it never sleeps again: out of
+## range it just waits until it can attack.
+@export var attack_range: float = 220.0

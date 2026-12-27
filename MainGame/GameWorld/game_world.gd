@@ -1,6 +1,8 @@
 class_name GameWorld extends Node2D
 
 @export var event_offset: Vector2 = Vector2(0.0, -50000.0)
+## Sideways impulse between items dropped in the same frame (boss loot), so they land apart.
+@export var drop_spread_impulse: float = 90.0
 
 var effects: Array[Node2D] = []
 var current_enemies: Array[Enemy] = []
@@ -25,6 +27,8 @@ var _event_return_position: Vector2 = Vector2.ZERO
 var death_world: GameWorlds.worlds = GameWorlds.worlds.Main_Menu
 ## False for practice worlds (the tutorial): dying there doesn't save or show the run summary.
 var counts_as_run: bool = true
+## New drops of this frame, fanned out around the drop point.
+var _fresh_drops: Array[Equipment] = []
 
 func set_world() -> void:
 	EventBus.enemy_summoned.connect(add_enemy)
@@ -117,6 +121,7 @@ func drop_equipment(equip_data: EquipmentData, _position: Vector2, _existing_equ
 	else:
 		new_equip = equip_data.equipment_scene.instantiate()
 		new_equip.data = equip_data
+		_fan_out_drop(new_equip)
 
 	new_equip.global_position = _position
 	if not new_equip.get_parent():
@@ -124,6 +129,20 @@ func drop_equipment(equip_data: EquipmentData, _position: Vector2, _existing_equ
 	else:
 		new_equip.call_deferred("reparent", self)
 	return new_equip
+## Spreads every item dropped this frame evenly around the drop point (left to right).
+func _fan_out_drop(equip: Equipment) -> void:
+	if _fresh_drops.is_empty():
+		_clear_fresh_drops.call_deferred()
+	_fresh_drops.append(equip)
+	var count: int = _fresh_drops.size()
+	if count < 2:
+		return
+	for i: int in count:
+		_fresh_drops[i].drop_spread = (i - (count - 1) / 2.0) * drop_spread_impulse
+
+func _clear_fresh_drops() -> void:
+	_fresh_drops.clear()
+
 func enter_event(event_scene: PackedScene, return_position: Vector2) -> Vector2:
 	_event_return_position = return_position
 	_suspend_world()
