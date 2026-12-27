@@ -15,19 +15,16 @@ position = Vector2(-30, 103)
 position = Vector2(73, 143)
 moving_island = true
 move_offset = Vector2(250, 0)
-move_trigger = 1
 
 [node name="Step2" parent="Islands" index="1" unique_id=1847265216 instance=ExtResource("2_mrxuv")]
 position = Vector2(-152, 142)
 moving_island = true
 move_offset = Vector2(-250, 0)
-move_trigger = 1
 
 [node name="Step3" parent="Islands" index="2" unique_id=1143172915 instance=ExtResource("2_mrxuv")]
 position = Vector2(-32, 57)
 moving_island = true
 move_offset = Vector2(0, -100)
-move_trigger = 1
 
 [node name="LevelPiece11" parent="Islands" index="3" unique_id=392526761 instance=ExtResource("3_pm6hn")]
 position = Vector2(-33, 138)
@@ -91,7 +88,6 @@ always_fill = true
 
 [node name="AirRight4" parent="SpawnMarkers" index="5" unique_id=843166821 instance=ExtResource("4_l8lh8")]
 position = Vector2(-437, 52)
-zone = 1
 wake_radius = 80.0
 always_fill = true
 

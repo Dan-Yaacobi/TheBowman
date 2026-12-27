@@ -17,7 +17,6 @@ signal rift_cleared
 ## Fill the slots the exit didn't take, in this order: with more POIs than slots, the last
 ## ones are left out. Slots left over stay empty.
 @export var extra_pois: Array[PackedScene] = []
-@export_range(0,100,1,"suffix:%") var kills_required: float
 
 @export_group("Artifact Portal")
 ## Chance this rift holds a bonus portal to a lore artifact event. It goes on a free island and

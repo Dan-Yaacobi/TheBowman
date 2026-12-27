@@ -24,7 +24,7 @@ Fast, snappy archer roguelite on floating sky islands. Godot 4 + GDScript, solo 
 ## Commands
 | What | Command |
 |---|---|
-| Godot executable | `C:\Users\User\Desktop\Apps\Godot 4.7.2.exe` |
+| Godot executable | `C:\Users\User\Desktop\Godot 4.7.2.exe` |
 | Import new assets (headless) | `"<godot>" --headless --import --path .` |
 | Run project | via Godot MCP, or `"<godot>" --path .` |
 | Run a specific scene | `"<godot>" --path . res://path/to/Scene.tscn` |

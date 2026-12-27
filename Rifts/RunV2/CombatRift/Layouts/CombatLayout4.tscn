@@ -30,11 +30,13 @@ always_fill = true
 
 [node name="GroundFar2" parent="SpawnMarkers" index="1" unique_id=313635067 instance=ExtResource("6_2hcpy")]
 position = Vector2(-325, 336)
+zone = 1
 link_radius = 60.0
 always_fill = true
 
 [node name="GroundFar3" parent="SpawnMarkers" index="2" unique_id=50872398 instance=ExtResource("6_2hcpy")]
 position = Vector2(-280, 306)
+zone = 1
 link_radius = 60.0
 always_fill = true
 

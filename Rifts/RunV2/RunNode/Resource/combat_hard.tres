@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RunNodeData" format=3]
+
+[ext_resource type="Script" path="res://Rifts/RunV2/RunNode/run_node_data.gd" id="1_node"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout1.tscn" id="2_layout"]
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/Layouts/CombatLayout9.tscn" id="3_layout"]
+
+[resource]
+script = ExtResource("1_node")
+display_name = "Combat (hard)"
+type = 0
+layouts = Array[PackedScene]([ExtResource("2_layout"), ExtResource("3_layout")])
+danger = 3
+icon_text = "XXX"
+portal_color = Color(1, 0.5, 0.4, 1)

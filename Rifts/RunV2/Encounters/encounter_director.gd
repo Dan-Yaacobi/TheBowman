@@ -109,6 +109,11 @@ func _process(_delta: float) -> void:
 		encounter_cleared.emit()
 
 
+## Placed enemies (and their split pieces) that died or fell so far.
+func get_kill_count() -> int:
+	return _owned_ids.size() - get_alive_count()
+
+
 func get_alive_count() -> int:
 	var still: Array[Enemy] = []
 	# Untyped: the list can hold enemies that were freed (fell, died), and assigning a freed

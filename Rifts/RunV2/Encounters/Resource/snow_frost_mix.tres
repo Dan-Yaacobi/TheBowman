@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EncounterSet" format=3]
+
+[ext_resource type="Script" path="res://Rifts/RunV2/Encounters/encounter_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://Rifts/RiftEnemySpawner/EnemyEntry/enemy_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_orb_entry.tres" id="3_orb"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/snowflake_swarm_entry.tres" id="4_swarm"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/cloud_entry.tres" id="5_cloud"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_bird_entry.tres" id="6_bird"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/frost_golem_entry.tres" id="7_golem"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/pine_tree_entry.tres" id="8_pine"]
+
+[resource]
+script = ExtResource("1_set")
+display_name = "Frost mix"
+biomes = 2
+enemies = Dictionary[ExtResource("2_entry"), int]({
+ExtResource("3_orb"): 2,
+ExtResource("4_swarm"): 1,
+ExtResource("5_cloud"): 1,
+ExtResource("6_bird"): 1,
+ExtResource("7_golem"): 1,
+ExtResource("8_pine"): 1
+})

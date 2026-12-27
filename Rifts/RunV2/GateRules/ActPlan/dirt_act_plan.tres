@@ -8,12 +8,14 @@
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_pirate.tres" id="6_ka4ut"]
 [ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/rest_cleric.tres" id="7_v0840"]
 [ext_resource type="Script" path="res://Rifts/RunV2/GateRules/ActPlan/act_plan.gd" id="8_r8gml"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/combat_easy.tres" id="9_easy"]
+[ext_resource type="Resource" path="res://Rifts/RunV2/RunNode/Resource/combat_hard.tres" id="10_hard"]
 
 [sub_resource type="Resource" id="Resource_0shcd"]
 script = ExtResource("1_dp3x0")
 three_portal_chance = 0.0
 weights = Dictionary[ExtResource("2_ofwhs"), float]({
-ExtResource("3_ki1ng"): 1.0
+ExtResource("9_easy"): 1.0
 })
 forced_combat = true
 can_roll_forced_combat = false
@@ -22,7 +24,8 @@ can_roll_forced_combat = false
 script = ExtResource("1_dp3x0")
 three_portal_chance = 0.6
 weights = Dictionary[ExtResource("2_ofwhs"), float]({
-ExtResource("3_ki1ng"): 4.0,
+ExtResource("9_easy"): 3.0,
+ExtResource("3_ki1ng"): 1.5,
 ExtResource("4_cqkvj"): 6.0
 })
 
@@ -30,7 +33,8 @@ ExtResource("4_cqkvj"): 6.0
 script = ExtResource("1_dp3x0")
 three_portal_chance = 0.7
 weights = Dictionary[ExtResource("2_ofwhs"), float]({
-ExtResource("3_ki1ng"): 4.0,
+ExtResource("3_ki1ng"): 3.0,
+ExtResource("9_easy"): 1.5,
 ExtResource("4_cqkvj"): 5.0,
 ExtResource("5_arydo"): 1.5,
 ExtResource("6_ka4ut"): 1.0
@@ -40,7 +44,8 @@ ExtResource("6_ka4ut"): 1.0
 script = ExtResource("1_dp3x0")
 three_portal_chance = 0.9
 weights = Dictionary[ExtResource("2_ofwhs"), float]({
-ExtResource("3_ki1ng"): 3.0,
+ExtResource("3_ki1ng"): 2.0,
+ExtResource("10_hard"): 1.5,
 ExtResource("4_cqkvj"): 4.0,
 ExtResource("5_arydo"): 2.0,
 ExtResource("7_v0840"): 1.5,
@@ -51,7 +56,8 @@ ExtResource("6_ka4ut"): 2.0
 script = ExtResource("1_dp3x0")
 three_portal_chance = 0.7
 weights = Dictionary[ExtResource("2_ofwhs"), float]({
-ExtResource("3_ki1ng"): 4.0,
+ExtResource("10_hard"): 2.5,
+ExtResource("3_ki1ng"): 2.0,
 ExtResource("4_cqkvj"): 4.0,
 ExtResource("5_arydo"): 2.5,
 ExtResource("6_ka4ut"): 1.0

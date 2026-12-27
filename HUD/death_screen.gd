@@ -16,6 +16,10 @@ const COLOR_BOSS: Color = Color("ff5a4a")
 const COLOR_WON: Color = Color("8fdc6a")
 const COLOR_LOST: Color = Color("e0645a")
 
+const WIN_TITLE: String = "VICTORY"
+const WIN_LINE: String = "The Fire Wizard has fallen. The Tower still waits. Thanks for playing!"
+const WIN_BUTTON: String = "Back to the hub"
+
 const RESOURCE_ORDER: Array[CustomVariables.items] = [
 	CustomVariables.items.COIN,
 	CustomVariables.items.ESSENCE,
@@ -54,14 +58,39 @@ var _reveal_tween: Tween
 ## RunTracker's end-of-run summary (damage dealt, death cause). RunTracker is an autoload, so it
 ## handles player_died and emits run_ended before this screen builds.
 var _run_summary: Dictionary = {}
+## The title as set in the scene (the death title), restored after a win.
+var _death_title: String = ""
+var _death_title_color: Color = Color.WHITE
+var _death_button: String = ""
+var _won: bool = false
 
 func _ready() -> void:
 	visible = false
+	_death_title = title.text
+	_death_title_color = title.get_theme_color(&"font_color")
+	_death_button = button.text
 	EventBus.run_ended.connect(_on_event_bus_run_ended)
 	EventBus.player_died.connect(death_screen)
+	EventBus.run_won.connect(_on_event_bus_run_won)
 	EventBus.world_ready.connect(_on_event_bus_world_ready)
 
 func death_screen(_show: bool = true) -> void:
+	_won = false
+	title.text = _death_title
+	title.add_theme_color_override(&"font_color", _death_title_color)
+	button.text = _death_button
+	await _open_summary(_show)
+
+## Same summary, as a victory. RunTracker (an autoload) handles run_won first, so the run
+## summary is already here.
+func _on_event_bus_run_won() -> void:
+	_won = true
+	title.text = WIN_TITLE
+	title.add_theme_color_override(&"font_color", COLOR_WON)
+	button.text = WIN_BUTTON
+	await _open_summary(true)
+
+func _open_summary(_show: bool) -> void:
 	tally.finish()
 	if not _show:
 		return
@@ -152,7 +181,7 @@ func _build(rift_level: int) -> void:
 			container.remove_child(child)
 			child.queue_free()
 
-	subtitle.text = _death_line(rift_level)
+	subtitle.text = WIN_LINE if _won else _death_line(rift_level)
 
 	var events_won: int = RunTally.total(tally.events_completed)
 	_add_tile("Rift Level", rift_level, COLOR_GOLD)

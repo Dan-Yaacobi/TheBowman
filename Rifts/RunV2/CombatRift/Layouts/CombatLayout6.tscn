@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Rifts/RunV2/CombatRift/CombatRiftBase.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Rifts/LevelPieces/Pieces/SinglePiece.tscn" id="2_piece"]
+[ext_resource type="PackedScene" path="res://Rifts/Chunks/Utility/Markers/SpawnMarker.tscn" id="3_marker"]
+[ext_resource type="PackedScene" path="res://Rifts/LevelPieces/PointsOfInterest/PoiSlot.tscn" id="4_poi"]
+
+[node name="TurretCourtyard" instance=ExtResource("1_base")]
+
+[node name="PlayerSpawn" parent="." index="0"]
+position = Vector2(0, 62)
+
+[node name="FloorL2" parent="Islands" index="0" instance=ExtResource("2_piece")]
+position = Vector2(-66, 100)
+
+[node name="FloorL1" parent="Islands" index="1" instance=ExtResource("2_piece")]
+position = Vector2(-22, 100)
+
+[node name="FloorR1" parent="Islands" index="2" instance=ExtResource("2_piece")]
+position = Vector2(22, 100)
+
+[node name="FloorR2" parent="Islands" index="3" instance=ExtResource("2_piece")]
+position = Vector2(66, 100)
+
+[node name="CornerL" parent="Islands" index="4" instance=ExtResource("2_piece")]
+position = Vector2(-175, 68)
+
+[node name="CornerR" parent="Islands" index="5" instance=ExtResource("2_piece")]
+position = Vector2(175, 68)
+
+[node name="ClimbL1" parent="Islands" index="6" instance=ExtResource("2_piece")]
+position = Vector2(-130, 20)
+
+[node name="ClimbL2" parent="Islands" index="7" instance=ExtResource("2_piece")]
+position = Vector2(-88, -28)
+
+[node name="ClimbR1" parent="Islands" index="8" instance=ExtResource("2_piece")]
+position = Vector2(130, 20)
+
+[node name="ClimbR2" parent="Islands" index="9" instance=ExtResource("2_piece")]
+position = Vector2(88, -28)
+
+[node name="BridgeL" parent="Islands" index="10" instance=ExtResource("2_piece")]
+position = Vector2(-44, -60)
+
+[node name="BridgeM" parent="Islands" index="11" instance=ExtResource("2_piece")]
+position = Vector2(0, -60)
+
+[node name="BridgeR" parent="Islands" index="12" instance=ExtResource("2_piece")]
+position = Vector2(44, -60)
+
+[node name="PoiTop" parent="Islands" index="13" instance=ExtResource("4_poi")]
+position = Vector2(0, -130)
+
+[node name="PoiLeft" parent="Islands" index="14" instance=ExtResource("4_poi")]
+position = Vector2(-285, 90)
+
+[node name="PoiRight" parent="Islands" index="15" instance=ExtResource("4_poi")]
+position = Vector2(285, 90)
+
+[node name="TurretL" parent="SpawnMarkers" index="0" instance=ExtResource("3_marker")]
+position = Vector2(-175, 60)
+zone = 2
+wake_radius = 110.0
+link_radius = 0.0
+always_fill = true
+
+[node name="TurretR" parent="SpawnMarkers" index="1" instance=ExtResource("3_marker")]
+position = Vector2(175, 60)
+zone = 2
+wake_radius = 110.0
+link_radius = 0.0
+always_fill = true
+
+[node name="BridgeGuard" parent="SpawnMarkers" index="2" instance=ExtResource("3_marker")]
+position = Vector2(0, -70)
+wake_radius = 90.0
+link_radius = 0.0
+always_fill = true
+
+[node name="AirLeft" parent="SpawnMarkers" index="3" instance=ExtResource("3_marker")]
+position = Vector2(-285, 20)
+zone = 1
+wake_radius = 90.0
+link_radius = 0.0
+always_fill = true
+
+[node name="AirRight" parent="SpawnMarkers" index="4" instance=ExtResource("3_marker")]
+position = Vector2(285, 20)
+zone = 1
+wake_radius = 90.0
+link_radius = 0.0
+always_fill = true
+
+[node name="AirTop" parent="SpawnMarkers" index="5" instance=ExtResource("3_marker")]
+position = Vector2(0, -200)
+zone = 1
+wake_radius = 80.0
+link_radius = 0.0
+always_fill = true

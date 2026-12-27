@@ -247,8 +247,8 @@ func _on_route_exit_portal_entered() -> void:
 	if curr_world is BossArena:
 		_route.finish_act()
 		if _route.is_run_finished():
-			# The hell boss exit leads to the Tower once it exists; back to the hub until then.
-			change_game_world(GameWorlds.worlds.Main_Menu)
+			# The hell boss exit leads to the Tower once it exists; until then beating it wins.
+			_win_run()
 			return
 		_go_to_crossroads()
 		return
@@ -257,6 +257,16 @@ func _on_route_exit_portal_entered() -> void:
 		change_to_scene(_draw_boss())
 	else:
 		_go_to_crossroads()
+
+## The run is won: RunTracker records it and the summary screen shows it over the hub. Like a
+## death, the run's gear is stripped and the forge unlocks. Same order as a death: the fade
+## starts, then the summary opens (and pauses) over it.
+func _win_run() -> void:
+	change_game_world(GameWorlds.worlds.Main_Menu)
+	EventBus.run_won.emit()
+	await EventBus.world_ready
+	PlayerManager.player.reset_run()
+	Crafting.crafted_this_run = false
 
 # --- Run save (crossroads) ---
 

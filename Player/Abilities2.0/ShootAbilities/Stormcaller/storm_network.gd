@@ -22,7 +22,9 @@ var rod_lifetime: float = 10.0
 
 var rods: Array[StormRod] = []
 var _zap_timer: float = 0.0
-var _line_hits: Dictionary[Enemy, float] = {}
+## Enemy -> last line hit time. Untyped on purpose: a typed dictionary refuses to erase a key
+## whose enemy was freed, which is exactly when entries need removing.
+var _line_hits: Dictionary = {}
 var _line: Line2D
 var _glow: Line2D
 var _redraw_timer: float = 0.0
@@ -34,6 +36,7 @@ func _ready() -> void:
 	_line = _make_line(1.0, LINE_COLOR)
 
 func add_rod(enemy: Enemy) -> void:
+	_drop_freed_rods()
 	for rod in rods:
 		if rod.is_alive() and rod.enemy == enemy:
 			rod.age = 0.0
@@ -47,6 +50,7 @@ func add_rod(enemy: Enemy) -> void:
 		_trigger_triangle()
 
 func _physics_process(delta: float) -> void:
+	_drop_freed_rods()
 	for rod in rods:
 		if rod.is_alive():
 			rod.age += delta
@@ -68,7 +72,13 @@ func _physics_process(delta: float) -> void:
 		_:
 			_line.visible = false; _glow.visible = false
 
+## Rods are children of their enemy and get freed with it (e.g. it fell into the void).
+## Untyped lambda argument: passing a freed instance to a typed one errors before the check.
+func _drop_freed_rods() -> void:
+	rods = rods.filter(func(r) -> bool: return is_instance_valid(r))
+
 func _prune() -> void:
+	_drop_freed_rods()
 	rods = rods.filter(func(r: StormRod) -> bool: return r.is_alive())
 	for enemy in _line_hits.keys():
 		if not is_instance_valid(enemy):

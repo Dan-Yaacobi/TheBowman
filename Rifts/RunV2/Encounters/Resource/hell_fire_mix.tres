@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EncounterSet" format=3]
+
+[ext_resource type="Script" path="res://Rifts/RunV2/Encounters/encounter_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://Rifts/RiftEnemySpawner/EnemyEntry/enemy_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/flaming_skull_entry.tres" id="3_skull"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/fire_bird_entry.tres" id="4_bird"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/imp_entry.tres" id="5_imp"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/magma_golem_entry.tres" id="6_golem"]
+[ext_resource type="Resource" path="res://Rifts/RiftEnemySpawner/EnemyEntry/obsidian_spire_entry.tres" id="7_spire"]
+
+[resource]
+script = ExtResource("1_set")
+display_name = "Fire mix"
+biomes = 4
+enemies = Dictionary[ExtResource("2_entry"), int]({
+ExtResource("3_skull"): 2,
+ExtResource("4_bird"): 2,
+ExtResource("5_imp"): 1,
+ExtResource("6_golem"): 1,
+ExtResource("7_spire"): 1
+})

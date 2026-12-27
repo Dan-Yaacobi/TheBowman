@@ -20,14 +20,12 @@ position = Vector2(715, 135)
 start_island = true
 moving_island = true
 move_offset = Vector2(250, 0)
-move_trigger = 1
 
 [node name="Moving2" parent="Islands" index="2" unique_id=1692105928 instance=ExtResource("2_island")]
 position = Vector2(-10, 141)
 start_island = true
 moving_island = true
 move_offset = Vector2(420, 0)
-move_trigger = 1
 
 [node name="PoiSlot" parent="Islands" index="3" unique_id=561272814 instance=ExtResource("4_r1pip")]
 position = Vector2(768, -54)
@@ -78,7 +76,6 @@ always_fill = true
 
 [node name="AirRight16" parent="SpawnMarkers" index="2" unique_id=1266491743 instance=ExtResource("3_marker")]
 position = Vector2(524, -55)
-zone = 1
 wake_radius = 60.0
 link_radius = 60.0
 always_fill = true
